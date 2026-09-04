@@ -30,21 +30,34 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
+  # iOS-style icons
   cupertino_icons: ^1.0.8
+  # State management (Cubit / BLoC)
+  flutter_bloc: ^8.1.6
+  # Native launch splash screen setup and preservation
+  flutter_native_splash: ^2.4.8
+  # Screen adaptation & responsive UI scaling
+  flutter_screenutil: ^5.9.3
+  # SVG vector graphics rendering
+  flutter_svg: ^2.3.0
+  # Annotations for immutable models and union states
+  freezed_annotation: ^2.4.4
+  # Service locator for dependency injection (DI)
+  get_it: ^8.0.3
+  # Typography and fonts from Google Fonts
+  google_fonts: ^8.2.1
+  # Local key-value storage for flags and offline persistence
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
+  # Recommended Dart & Flutter lint rules
   flutter_lints: ^6.0.0
+  # Code generation runner CLI
+  build_runner: ^2.4.14
+  # Code generator for Freezed data classes, copyWith, and unions
+  freezed: ^2.5.7
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -56,7 +69,6 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
-
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
