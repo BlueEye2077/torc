@@ -1,0 +1,39 @@
+class AppStrings {
+  AppStrings._();
+
+  // App
+  static const String appName = 'Torc';
+  static const String appVersionLabel = 'V1.0 · 2026';
+
+  // Routing
+  static const String unknownRoute = 'Unknown Route';
+
+  // Onboarding
+  static const String onboardingTagline =
+      'Identify any automotive part, instantly.';
+  static const String getStarted = 'GET STARTED';
+  static const String continueText = 'CONTINUE';
+  static const String howItWorks = 'HOW IT WORKS';
+
+  // Onboarding — How It Works Steps
+  static const String stepOneNumber = '01';
+  static const String stepOneTitle = 'POINT';
+  static const String stepOneDescription =
+      'Frame any car part with your camera.';
+
+  static const String stepTwoNumber = '02';
+  static const String stepTwoTitle = 'SCAN';
+  static const String stepTwoDescription =
+      'AI analyses geometry and part markings.';
+
+  static const String stepThreeNumber = '03';
+  static const String stepThreeTitle = 'IDENTIFY';
+  static const String stepThreeDescription =
+      'Get OEM part number, specs, and fitment.';
+
+  // Onboarding — Camera Permission
+  static const String cameraRequired = 'Camera Required';
+  static const String cameraPermissionDescription =
+      'Torc uses your camera to photograph parts. No images are stored or transmitted.';
+  static const String allowAndBegin = 'ALLOW & BEGIN';
+}
