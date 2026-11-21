@@ -1,4 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:torc/torc_app.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(const TorcApp());
+import 'core/routing/app_router.dart';
+import 'torc_app.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ScreenUtil.ensureScreenSize();
+  runApp(const TorcApp(appRouter: AppRouter()));
+}

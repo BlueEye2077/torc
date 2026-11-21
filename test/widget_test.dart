@@ -6,11 +6,12 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:torc/core/routing/app_router.dart';
 import 'package:torc/torc_app.dart';
 
 void main() {
   testWidgets('TorcApp smoke test', (tester) async {
-    await tester.pumpWidget(const TorcApp());
+    await tester.pumpWidget(const TorcApp(appRouter: AppRouter()));
     expect(find.byType(TorcApp), findsOneWidget);
   });
 }
