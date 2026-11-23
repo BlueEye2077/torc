@@ -1,13 +1,18 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'core/routing/app_router.dart';
-import 'core/theming/colors_manager.dart';
-import 'features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:torc/core/routing/app_router.dart';
+import 'package:torc/core/routing/routes.dart';
+import 'package:torc/core/theming/colors_manager.dart';
 
 class TorcApp extends StatelessWidget {
   final AppRouter appRouter;
-  const TorcApp({super.key, required this.appRouter});
+  final bool hasSeenOnboarding;
+
+  const TorcApp({
+    super.key,
+    required this.appRouter,
+    this.hasSeenOnboarding = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,8 +20,7 @@ class TorcApp extends StatelessWidget {
       designSize: const Size(402, 874),
       minTextAdapt: true,
       splitScreenMode: true,
-      child: const OnboardingScreen(),
-      builder: (context, child) {
+      builder: (_, _) {
         return MaterialApp(
           theme: ThemeData(
             brightness: Brightness.dark,
@@ -27,9 +31,12 @@ class TorcApp extends StatelessWidget {
               onSurface: ColorsManager.textPrimary,
             ),
           ),
-          home: child,
           debugShowCheckedModeBanner: false,
+          initialRoute: hasSeenOnboarding
+              ? Routes.homeScreen
+              : Routes.onBoardingScreen,
           onGenerateRoute: appRouter.generateRoute,
+          onUnknownRoute: appRouter.unknownRoute,
         );
       },
     );

@@ -1,22 +1,27 @@
 import 'package:material_ui/material_ui.dart';
-
-import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
-import '../constants/app_strings.dart';
-import 'routes.dart';
+import 'package:torc/core/constants/app_strings.dart';
+import 'package:torc/core/routing/routes.dart';
+import 'package:torc/features/home/presentation/screens/home_screen.dart';
+import 'package:torc/features/onboarding/presentation/screens/onboarding_screen.dart';
 
 class AppRouter {
   const AppRouter();
 
-  Route<dynamic> generateRoute(RouteSettings settings) {
+  Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case Routes.onBoardingScreen:
         return MaterialPageRoute(builder: (_) => const OnboardingScreen());
+      case Routes.homeScreen:
+        return MaterialPageRoute(builder: (_) => const HomeScreen());
       default:
-        return MaterialPageRoute(
-          builder: (_) => const Scaffold(
-            body: Center(child: Text(AppStrings.unknownRoute)),
-          ),
-        );
+        return null;
     }
+  }
+
+  Route<dynamic> unknownRoute(RouteSettings settings) {
+    return MaterialPageRoute(
+      builder: (_) =>
+          const Scaffold(body: Center(child: Text(AppStrings.unknownRoute))),
+    );
   }
 }
