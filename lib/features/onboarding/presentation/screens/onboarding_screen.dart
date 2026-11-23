@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/shared_preference_helper.dart';
+import '../../../../core/routing/routes.dart';
 import '../../../../core/theming/colors_manager.dart';
 import '../../../../core/theming/text_styles.dart';
 import '../widgets/animated_slider_dots.dart';
@@ -26,6 +29,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   late final PageController _pageController;
   late final ValueNotifier<int> _currentIndexNotifier;
+  bool _isCompleting = false;
 
   static final List<Color> _verticalColors = [
     ColorsManager.backgroundPrimary.withValues(alpha: 0.5),
@@ -69,9 +73,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
-  void _onNextPage() {
+  Future<void> _onNextPage() async {
     if (_currentIndexNotifier.value == _totalPages - 1) {
-      // TODO: Request camera permission & navigate to home screen
+      if (_isCompleting) return;
+      _isCompleting = true;
+      try {
+        await SharedPreferenceHelper.saveSeenOnBoarding();
+      } catch (_) {
+        // Proceed to Home even if local persistence fails.
+      }
+      if (!mounted) return;
+      context.pushNamedAndRemoveUntil(
+        Routes.homeScreen,
+        predicate: (route) => false,
+      );
     } else {
       if (!_pageController.hasClients) return;
       _pageController.nextPage(

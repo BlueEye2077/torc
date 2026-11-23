@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Torc uses your camera to photograph automotive parts for on-device identification. No images are stored or transmitted.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Torc accesses your photo library so you can select automotive part photos for on-device identification. No images are stored or transmitted.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -35,5 +35,20 @@ class AppStrings {
   static const String cameraRequired = 'Camera Required';
   static const String cameraPermissionDescription =
       'Torc uses your camera to photograph parts. No images are stored or transmitted.';
-  static const String allowAndBegin = 'ALLOW & BEGIN';
+  static const String allowAndBegin = "LET'S GO!";
+
+  // Home / Scan
+  static const String statusReady = 'READY';
+  static const String brandPrefix = 'Tor';
+  static const String brandAccentLetter = 'C';
+  static const String brandDot = '.';
+  static const String capture = 'CAPTURE';
+  static const String uploadArrow = '↑';
+  static const String chooseFromLibrary = 'CHOOSE FROM LIBRARY';
+  static const String homeVersionLabel = 'V1.0 · ON-DEVICE';
+
+  // Bottom Navigation
+  static const String navCamera = 'CAMERA';
+  static const String navLibrary = 'LIBRARY';
+  static const String navSystem = 'SYSTEM';
 }

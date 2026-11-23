@@ -1,3 +1,6 @@
 class Routes {
+  Routes._();
+
   static const onBoardingScreen = '/onBoardingScreen';
+  static const homeScreen = '/homeScreen';
 }
