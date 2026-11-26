@@ -1,7 +1,11 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:torc/core/constants/app_strings.dart';
 import 'package:torc/core/theming/text_styles.dart';
+import 'package:torc/features/home/presentation/cubit/scan_cubit.dart';
+import 'package:torc/features/home/presentation/cubit/scan_state.dart';
 import 'package:torc/features/home/presentation/widgets/home_bottom_nav_bar.dart';
 import 'package:torc/features/home/presentation/widgets/scan_tab_view.dart';
 
@@ -33,11 +37,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onCapturePressed() {
-    // TODO: Wire to ScanCubit / ImagePicker camera capture & TFLite classification.
+    context.read<ScanCubit>().pickPartImage(ImageSource.camera);
   }
 
   void _onChooseFromLibraryPressed() {
-    // TODO: Wire to ScanCubit / ImagePicker gallery selection & TFLite classification.
+    context.read<ScanCubit>().pickPartImage(ImageSource.gallery);
   }
 
   @override
@@ -45,18 +49,38 @@ class _HomeScreenState extends State<HomeScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        body: ValueListenableBuilder<int>(
-          valueListenable: _currentTabNotifier,
-          builder: (context, currentIndex, _) {
-            return IndexedStack(
-              index: currentIndex,
-              children: [
-                TickerMode(enabled: currentIndex == 0, child: _scanTab),
-                const _TabPlaceholder(label: AppStrings.navLibrary),
-                const _TabPlaceholder(label: AppStrings.navSystem),
-              ],
-            );
+        body: BlocListener<ScanCubit, ScanState>(
+          listener: (context, state) {
+            switch (state) {
+              case ScanSuccess(:final result):
+                final percentage = (result.confidence * 100).toStringAsFixed(1);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      '${result.displayName} ($percentage%) · ${result.system}',
+                    ),
+                  ),
+                );
+              case ScanError(:final message):
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(message)));
+              case ScanIdle() || ScanPicking() || ScanAnalyzing():
+                break;
+            }
           },
+          child: ValueListenableBuilder<int>(
+            valueListenable: _currentTabNotifier,
+            builder: (context, currentIndex, _) {
+              return IndexedStack(
+                index: currentIndex,
+                children: [
+                  TickerMode(enabled: currentIndex == 0, child: _scanTab),
+                  const _TabPlaceholder(label: AppStrings.navLibrary),
+                  const _TabPlaceholder(label: AppStrings.navSystem),
+                ],
+              );
+            },
+          ),
         ),
         bottomNavigationBar: ValueListenableBuilder<int>(
           valueListenable: _currentTabNotifier,
