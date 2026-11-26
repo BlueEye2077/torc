@@ -50,6 +50,8 @@ dependencies:
   image_picker: ^1.2.4
   # TensorFlow Lite Flutter plugin provides an easy, flexible, and fast Dart API to integrate TFLite models in flutter apps across mobile and desktop platforms.
   tflite_flutter: ^0.12.1
+  # Image processing library for Dart and Flutter.
+  image: ^4.13.1
 
 dev_dependencies:
   flutter_test:
@@ -72,7 +74,7 @@ flutter:
   assets:
     - assets/images/
     - assets/svgs/
-    - assets/model/
+    - assets/ml/
     - assets/fonts/
 
   # An image asset can refer to one or more resolution-specific "variants", see

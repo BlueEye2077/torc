@@ -1,0 +1,152 @@
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:typed_data';
+
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:image/image.dart' as img;
+import 'package:tflite_flutter/tflite_flutter.dart';
+import 'package:torc/core/constants/app_assets.dart';
+import 'package:torc/features/home/data/models/analysis_result_model.dart';
+
+class TFLiteDataSource {
+  Interpreter? _interpreter;
+  late List<String> _labels;
+
+  // Guard if we called the load function twice at the same time
+  Future<void>? _loadingFuture;
+
+  /// Load the model and the labels file.
+  Future<void> loadModel() async {
+    if (_interpreter != null) return;
+
+    return _loadingFuture ??= _initModel().whenComplete(() {
+      _loadingFuture = null;
+    });
+  }
+
+  Future<void> _initModel() async {
+    // Load both before assigning _interpreter so a partial failure never leaves
+    // _interpreter initialized with missing labels.
+    final interpreter = await Interpreter.fromAsset(AppAssets.modelPath);
+
+    try {
+      final labelsData = await rootBundle.loadString(AppAssets.labelsPath);
+      final labels = labelsData
+          .split('\n')
+          .map((line) => line.trim())
+          .where((line) => line.isNotEmpty)
+          .toList();
+
+      final outputShape = interpreter.getOutputTensor(0).shape;
+      if (labels.isEmpty ||
+          outputShape.length != 2 ||
+          outputShape[1] != labels.length) {
+        throw StateError(
+          'Model output shape $outputShape does not match ${labels.length} labels.',
+        );
+      }
+      _interpreter = interpreter;
+      _labels = labels;
+    } catch (e) {
+      interpreter.close();
+      rethrow;
+    }
+  }
+
+  /// Preprocess an image to match the model preference.
+  // static to be able to use it in [Isolate.run]
+  static Float32List _preprocessImage(String imagePath) {
+    // Load the image from disk and read it
+    final bytes = File(imagePath).readAsBytesSync();
+
+    // Decode the image from bytes
+    // [frame:0] is a guard if the user chose a gif image to only analyze the first frame
+    final rawImage = img.decodeImage(bytes, frame: 0);
+
+    // Todo: tight the error handling by creating an exception file
+    if (rawImage == null) throw Exception('Failed to decode image');
+
+    // Resize the image to match the model preference
+    final resizedImage = img.copyResize(
+      rawImage,
+      width: 224,
+      height: 224,
+      // TensorFlow uses linear interpolation for rescaling images but img package uses nearest by default
+      interpolation: .linear,
+    );
+
+    // The waited output from the model is [Batch, Height, Width, Channels]
+    // The first list is the batch
+    // After that we have the outter list which is (y) the height
+    // In every index of the (y) list we have a 224 list that represent (x) width
+    // the final output will we a list of y and inside every index of y we have a list that have all x the pixel values with that y index value
+
+    // Old code deprecated for better performance using [Float32List]
+    // return [
+    //   List.generate(224, (y) {
+    //     return List.generate(224, (x) {
+    //       final pixel = resizedImage.getPixel(x, y);
+    //       return [pixel.r.toDouble(), pixel.g.toDouble(), pixel.b.toDouble()];
+    //     });
+    //   }),
+    // ];
+
+    // Used Float32List because the model learned on float32
+    final inputBuffer = Float32List(1 * 224 * 224 * 3);
+    int index = 0;
+    for (int y = 0; y < 224; y++) {
+      for (int x = 0; x < 224; x++) {
+        final pixel = resizedImage.getPixel(x, y);
+        inputBuffer[index++] = pixel.r.toDouble();
+        inputBuffer[index++] = pixel.g.toDouble();
+        inputBuffer[index++] = pixel.b.toDouble();
+      }
+    }
+    return inputBuffer;
+  }
+
+  /// Analyze the image and return a list of predictions.
+  Future<AnalysisResultModel> analyzeImage(String imagePath) async {
+    await loadModel();
+
+    // Sending the heavy work for the CPU to avoid blocking the UI thread
+    final input = await Isolate.run(() => _preprocessImage(imagePath));
+    
+    final interpreter = _interpreter;
+    if (interpreter == null) {
+      throw StateError('TFLite interpreter has been disposed.');
+    }
+
+    final output = List.generate(1, (_) => List.filled(_labels.length, 0.0));
+
+    // The buffer is like a ready low-level data ready for the model to use instead of the complicated array used eariler that the model needs to handle it first
+    interpreter.run(input.buffer, output);
+
+    List<double> probabilities = output[0];
+    int bestIndex = 0;
+    double bestConfidence = probabilities[0];
+
+    for (int i = 1; i < probabilities.length; i++) {
+      if (probabilities[i] > bestConfidence) {
+        bestConfidence = probabilities[i];
+        bestIndex = i;
+      }
+    }
+
+    if (!bestConfidence.isFinite) {
+      throw StateError('Invalid inference output: $bestConfidence');
+    }
+
+    String predictedLabel = _labels[bestIndex];
+    return AnalysisResultModel(
+      partName: predictedLabel,
+      confidence: bestConfidence,
+      imagePath: imagePath,
+    );
+  }
+
+  void dispose() {
+    _interpreter?.close();
+    _interpreter = null;
+  }
+}
