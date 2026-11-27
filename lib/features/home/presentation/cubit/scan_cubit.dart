@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:torc/core/helpers/extensions.dart';
+import 'package:torc/core/helpers/nullable_extensions.dart';
 import 'package:torc/core/models/result.dart';
 import 'package:torc/features/home/domain/entities/analysis_result_entity.dart';
 import 'package:torc/features/home/domain/usecases/classify_part_usecase.dart';

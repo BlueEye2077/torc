@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/navigation_extensions.dart';
 import '../../../../core/helpers/shared_preference_helper.dart';
 import '../../../../core/routing/routes.dart';
 import '../../../../core/theming/colors_manager.dart';
