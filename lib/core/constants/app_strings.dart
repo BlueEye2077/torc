@@ -51,4 +51,30 @@ class AppStrings {
   static const String navCamera = 'CAMERA';
   static const String navLibrary = 'LIBRARY';
   static const String navSystem = 'SYSTEM';
+
+  // Errors
+  static const String errorCameraDenied =
+      'Camera permission denied. Please allow camera access in Settings.';
+  static const String errorPhotoDenied =
+      'Photo library permission denied. Please allow photo access in Settings.';
+  static const String errorAccessRestricted =
+      'Camera or photo access is restricted on this device.';
+  static const String errorInvalidImage =
+      'The selected image is corrupted or unsupported.';
+  static const String errorImagePickFailed =
+      'Unable to select image. Please try again.';
+  static const String errorImageReadFailed =
+      'Could not read the selected image file.';
+  static const String errorImageDecodeFailed =
+      'Failed to decode the image. Please choose another photo.';
+  static const String errorModelLoadFailed =
+      'Failed to load the AI recognition model. Please restart the app.';
+  static const String errorInferenceFailed =
+      'Failed to analyze the part. Please try again.';
+  static const String errorMetadataNotFound =
+      'Part identified, but catalog details could not be found.';
+  static const String errorInvalidData =
+      'Unable to read local part catalog data.';
+  static const String errorUnexpected =
+      'Something went wrong. Please try again.';
 }

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:torc/core/constants/app_assets.dart';
+import 'package:torc/core/models/errors/app_exception.dart';
 import 'package:torc/features/home/data/models/part_metadata_model.dart';
 
 class PartsMetadataDataSource {
@@ -31,7 +32,7 @@ class PartsMetadataDataSource {
     }
     final metadata = _metaDataCatalog![partName.trim().toUpperCase()];
     if (metadata == null) {
-      throw FormatException('Metadata not found for part: $partName');
+      throw MetadataNotFoundException(partName);
     }
     return metadata;
   }

@@ -54,6 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
             switch (state) {
               case ScanSuccess(:final result):
                 final percentage = (result.confidence * 100).toStringAsFixed(1);
+                // todo: implement the result screen
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
@@ -61,6 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 );
+              // todo: show the error message in a beautiful dialog
               case ScanError(:final message):
                 ScaffoldMessenger.of(context)
                     .showSnackBar(SnackBar(content: Text(message)));

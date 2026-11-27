@@ -1,7 +1,5 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:torc/core/models/errors/error_model.dart';
+import 'package:torc/core/models/errors/app_error_handler.dart';
 import 'package:torc/core/models/result.dart';
 import 'package:torc/features/home/data/datasources/image_picker_data_source.dart';
 import 'package:torc/features/home/data/datasources/parts_metadata_data_source.dart';
@@ -25,14 +23,8 @@ class ScanRepositoryImpl implements ScanRepository {
     try {
       final path = await _imagePickerDataSource.pickImage(source: source);
       return Success(path);
-    } on PlatformException catch (e) {
-      return Failure(
-        ImagePickFailure(e.message ?? 'Unable to access camera or gallery.'),
-      );
-    } catch (_) {
-      return const Failure(
-        ImagePickFailure("Something went wrong while selecting the image."),
-      );
+    } catch (e, st) {
+      return Failure(AppErrorHandler.handle(e, st));
     }
   }
 
@@ -56,12 +48,7 @@ class ScanRepositoryImpl implements ScanRepository {
         ),
       );
     } catch (e, st) {
-      if (kDebugMode) {
-        debugPrint('Analyze image failed: $e\n$st');
-      }
-      return const Failure(
-        InferenceFailure('Failed to analyze the image. Please try again.'),
-      );
+      return Failure(AppErrorHandler.handle(e, st));
     }
   }
 }

@@ -10,6 +10,6 @@ final class Success<T> extends Result<T> {
 }
 
 final class Failure<T> extends Result<T> {
-  final AppFailure error;
+  final AppErrorModel error;
   const Failure(this.error);
 }
