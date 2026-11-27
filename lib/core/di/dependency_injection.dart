@@ -1,5 +1,7 @@
 import 'package:get_it/get_it.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:torc/features/home/data/datasources/image_cropper_data_source.dart';
 import 'package:torc/features/home/data/datasources/image_picker_data_source.dart';
 import 'package:torc/features/home/data/datasources/parts_metadata_data_source.dart';
 import 'package:torc/features/home/data/datasources/tflite_data_source.dart';
@@ -23,11 +25,17 @@ void setupGetIt() {
   getIt.registerLazySingleton<PartsMetadataDataSource>(
     () => PartsMetadataDataSource(),
   );
+  getIt.registerLazySingleton<ImageCropper>(() => ImageCropper());
+  
+  getIt.registerLazySingleton<ImageCropperDataSource>(
+    () => ImageCropperDataSource(getIt<ImageCropper>()),
+  );
   getIt.registerLazySingleton<ScanRepository>(
     () => ScanRepositoryImpl(
       getIt<ImagePickerDataSource>(),
       getIt<TFLiteDataSource>(),
       getIt<PartsMetadataDataSource>(),
+      getIt<ImageCropperDataSource>(),
     ),
   );
   getIt.registerLazySingleton<PickPartImageUseCase>(

@@ -46,6 +46,7 @@ class AppStrings {
   static const String uploadArrow = '↑';
   static const String chooseFromLibrary = 'CHOOSE FROM LIBRARY';
   static const String homeVersionLabel = 'V1.0 · ON-DEVICE';
+  static const String cropPartTitle = 'FRAME THE PART';
 
   // Bottom Navigation
   static const String navCamera = 'CAMERA';

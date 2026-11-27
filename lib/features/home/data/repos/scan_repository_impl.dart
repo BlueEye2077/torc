@@ -1,6 +1,8 @@
 import 'package:image_picker/image_picker.dart';
+import 'package:torc/core/helpers/nullable_extensions.dart';
 import 'package:torc/core/models/errors/app_error_handler.dart';
 import 'package:torc/core/models/result.dart';
+import 'package:torc/features/home/data/datasources/image_cropper_data_source.dart';
 import 'package:torc/features/home/data/datasources/image_picker_data_source.dart';
 import 'package:torc/features/home/data/datasources/parts_metadata_data_source.dart';
 import 'package:torc/features/home/data/datasources/tflite_data_source.dart';
@@ -11,18 +13,24 @@ class ScanRepositoryImpl implements ScanRepository {
   final ImagePickerDataSource _imagePickerDataSource;
   final TFLiteDataSource _tfLiteDataSource;
   final PartsMetadataDataSource _partsMetadataDataSource;
+  final ImageCropperDataSource _imageCropperDataSource;
 
   const ScanRepositoryImpl(
     this._imagePickerDataSource,
     this._tfLiteDataSource,
     this._partsMetadataDataSource,
+    this._imageCropperDataSource,
   );
 
   @override
   Future<Result<String?>> pickImage(ImageSource source) async {
     try {
-      final path = await _imagePickerDataSource.pickImage(source: source);
-      return Success(path);
+      final imagePath = await _imagePickerDataSource.pickImage(source: source);
+      if (imagePath.isNullOrEmpty()) return const Success(null);
+      final croppedImagePath = await _imageCropperDataSource.cropImage(
+        imagePath!,
+      );
+      return Success(croppedImagePath);
     } catch (e, st) {
       return Failure(AppErrorHandler.handle(e, st));
     }

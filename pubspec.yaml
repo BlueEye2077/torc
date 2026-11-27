@@ -52,6 +52,8 @@ dependencies:
   tflite_flutter: ^0.12.1
   # Image processing library for Dart and Flutter.
   image: ^4.13.1
+  # A Flutter plugin for Android, iOS and Web supports cropping images
+  image_cropper: ^14.0.0
 
 dev_dependencies:
   flutter_test:
