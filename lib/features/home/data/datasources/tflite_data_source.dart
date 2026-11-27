@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:image/image.dart' as img;
 import 'package:tflite_flutter/tflite_flutter.dart';
 import 'package:torc/core/constants/app_assets.dart';
+import 'package:torc/core/models/errors/app_exception.dart';
 import 'package:torc/features/home/data/models/analysis_result_model.dart';
 
 class TFLiteDataSource {
@@ -27,9 +28,9 @@ class TFLiteDataSource {
   Future<void> _initModel() async {
     // Load both before assigning _interpreter so a partial failure never leaves
     // _interpreter initialized with missing labels.
-    final interpreter = await Interpreter.fromAsset(AppAssets.modelPath);
-
+    Interpreter? interpreter;
     try {
+      interpreter = await Interpreter.fromAsset(AppAssets.modelPath);
       final labelsData = await rootBundle.loadString(AppAssets.labelsPath);
       final labels = labelsData
           .split('\n')
@@ -47,9 +48,12 @@ class TFLiteDataSource {
       }
       _interpreter = interpreter;
       _labels = labels;
-    } catch (e) {
-      interpreter.close();
-      rethrow;
+    } catch (e, st) {
+      interpreter?.close();
+      // Wrap the low-level error as [cause] and preserve the original stack trace
+      // so AppErrorHandler logs the exact root cause in debug mode while showing
+      // a clean model-load error message to the user.
+      Error.throwWithStackTrace(ModelLoadException(e), st);
     }
   }
 
@@ -61,10 +65,16 @@ class TFLiteDataSource {
 
     // Decode the image from bytes
     // [frame:0] is a guard if the user chose a gif image to only analyze the first frame
-    final rawImage = img.decodeImage(bytes, frame: 0);
+    final img.Image? rawImage;
+    try {
+      rawImage = img.decodeImage(bytes, frame: 0);
+    } on img.ImageException {
+      throw const ImageDecodeException();
+    } on RangeError {
+      throw const ImageDecodeException();
+    }
 
-    // Todo: tight the error handling by creating an exception file
-    if (rawImage == null) throw Exception('Failed to decode image');
+    if (rawImage == null) throw const ImageDecodeException();
 
     // Resize the image to match the model preference
     final resizedImage = img.copyResize(
@@ -80,16 +90,6 @@ class TFLiteDataSource {
     // After that we have the outter list which is (y) the height
     // In every index of the (y) list we have a 224 list that represent (x) width
     // the final output will we a list of y and inside every index of y we have a list that have all x the pixel values with that y index value
-
-    // Old code deprecated for better performance using [Float32List]
-    // return [
-    //   List.generate(224, (y) {
-    //     return List.generate(224, (x) {
-    //       final pixel = resizedImage.getPixel(x, y);
-    //       return [pixel.r.toDouble(), pixel.g.toDouble(), pixel.b.toDouble()];
-    //     });
-    //   }),
-    // ];
 
     // Used Float32List because the model learned on float32
     final inputBuffer = Float32List(1 * 224 * 224 * 3);
@@ -111,16 +111,21 @@ class TFLiteDataSource {
 
     // Sending the heavy work for the CPU to avoid blocking the UI thread
     final input = await Isolate.run(() => _preprocessImage(imagePath));
-    
+
     final interpreter = _interpreter;
     if (interpreter == null) {
-      throw StateError('TFLite interpreter has been disposed.');
+      throw const InferenceException('Interpreter disposed');
     }
 
     final output = List.generate(1, (_) => List.filled(_labels.length, 0.0));
 
     // The buffer is like a ready low-level data ready for the model to use instead of the complicated array used eariler that the model needs to handle it first
-    interpreter.run(input.buffer, output);
+    try {
+      interpreter.run(input.buffer, output);
+      // st shows a some helpful data about the error to show as a debug message
+    } catch (e, st) {
+      Error.throwWithStackTrace(InferenceException(e), st);
+    }
 
     List<double> probabilities = output[0];
     int bestIndex = 0;
@@ -134,7 +139,7 @@ class TFLiteDataSource {
     }
 
     if (!bestConfidence.isFinite) {
-      throw StateError('Invalid inference output: $bestConfidence');
+      throw InferenceException('Invalid inference output: $bestConfidence');
     }
 
     String predictedLabel = _labels[bestIndex];
