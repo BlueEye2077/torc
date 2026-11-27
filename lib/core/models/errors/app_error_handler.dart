@@ -1,0 +1,61 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:torc/core/constants/app_strings.dart';
+import 'package:torc/core/models/errors/app_exception.dart';
+import 'package:torc/core/models/errors/error_model.dart';
+
+class AppErrorHandler {
+  AppErrorHandler._();
+
+  static AppErrorModel handle(Object error, [StackTrace? stackTrace]) {
+    if (kDebugMode) {
+      debugPrint('Torc Error: $error');
+      if (stackTrace != null) debugPrintStack(stackTrace: stackTrace);
+    }
+
+    return switch (error) {
+      AppException() => _handleAppException(error),
+      PlatformException() => _handlePlatformException(error),
+      FileSystemException() => const AppErrorModel(
+        AppStrings.errorImageReadFailed,
+      ),
+      FormatException() => const AppErrorModel(AppStrings.errorInvalidData),
+      _ => const AppErrorModel(AppStrings.errorUnexpected),
+    };
+  }
+
+  static AppErrorModel _handleAppException(AppException error) {
+    return switch (error) {
+      ModelLoadException() => const AppErrorModel(
+        AppStrings.errorModelLoadFailed,
+      ),
+      ImageDecodeException() => const AppErrorModel(
+        AppStrings.errorImageDecodeFailed,
+      ),
+      InferenceException() => const AppErrorModel(
+        AppStrings.errorInferenceFailed,
+      ),
+      MetadataNotFoundException() => const AppErrorModel(
+        AppStrings.errorMetadataNotFound,
+      ),
+    };
+  }
+
+  static AppErrorModel _handlePlatformException(PlatformException error) {
+    return switch (error.code) {
+      'camera_access_denied' => const AppErrorModel(
+        AppStrings.errorCameraDenied,
+      ),
+      'photo_access_denied' => const AppErrorModel(AppStrings.errorPhotoDenied),
+      'camera_access_restricted' || 'photo_access_restricted' =>
+        const AppErrorModel(AppStrings.errorAccessRestricted),
+      'invalid_image' => const AppErrorModel(AppStrings.errorInvalidImage),
+      'no_available_camera' ||
+      'cannot_create_file' ||
+      'io_error' => const AppErrorModel(AppStrings.errorImagePickFailed),
+      _ => const AppErrorModel(AppStrings.errorUnexpected),
+    };
+  }
+}
