@@ -47,6 +47,10 @@ class AppStrings {
   static const String chooseFromLibrary = 'CHOOSE FROM LIBRARY';
   static const String homeVersionLabel = 'V1.0 · ON-DEVICE';
   static const String cropPartTitle = 'FRAME THE PART';
+  static const String statusAnalyzing = 'ANALYZING';
+  static const String identifyingPart = 'IDENTIFYING PART';
+  static const String analyzingSubtitle = 'ON-DEVICE · NEURAL ENGINE';
+  static const String cancel = 'CANCEL';
 
   // Bottom Navigation
   static const String navCamera = 'CAMERA';
