@@ -144,4 +144,12 @@ class TextStyles {
     height: 1.5,
     letterSpacing: 2.2,
   );
+  static TextStyle get font18WhiteInterTightSemiBold => TextStyle(
+    fontFamily: interTight,
+    fontSize: 18.sp,
+    fontWeight: FontWeightHelper.semiBold,
+    color: ColorsManager.textPrimary,
+    height: 1.2,
+    letterSpacing: 0.4,
+  );
 }

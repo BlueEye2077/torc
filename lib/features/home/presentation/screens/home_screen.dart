@@ -7,6 +7,7 @@ import 'package:torc/core/theming/text_styles.dart';
 import 'package:torc/features/home/presentation/cubit/scan_cubit.dart';
 import 'package:torc/features/home/presentation/cubit/scan_state.dart';
 import 'package:torc/features/home/presentation/widgets/home_bottom_nav_bar.dart';
+import 'package:torc/features/home/presentation/widgets/scan_analyzing_view.dart';
 import 'package:torc/features/home/presentation/widgets/scan_tab_view.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -44,6 +45,10 @@ class _HomeScreenState extends State<HomeScreen> {
     context.read<ScanCubit>().pickPartImage(ImageSource.gallery);
   }
 
+  void _onCancelAnalysisPressed() {
+    context.read<ScanCubit>().reset();
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -76,7 +81,29 @@ class _HomeScreenState extends State<HomeScreen> {
               return IndexedStack(
                 index: currentIndex,
                 children: [
-                  TickerMode(enabled: currentIndex == 0, child: _scanTab),
+                  TickerMode(
+                    enabled: currentIndex == 0,
+                    child: BlocBuilder<ScanCubit, ScanState>(
+                      builder: (context, state) {
+                        return AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 220),
+                          child: switch (state) {
+                            ScanAnalyzing(:final imagePath) =>
+                              ScanAnalyzingView(
+                                key: ValueKey(imagePath),
+                                imagePath: imagePath,
+                                onCancelPressed: _onCancelAnalysisPressed,
+                              ),
+                            // Allows you to pass a key to the widget if it's stored in a variable (you can assign it directly in initState)
+                            _ => KeyedSubtree(
+                              key: const ValueKey('scan_tab'),
+                              child: _scanTab,
+                            ),
+                          },
+                        );
+                      },
+                    ),
+                  ),
                   const _TabPlaceholder(label: AppStrings.navLibrary),
                   const _TabPlaceholder(label: AppStrings.navSystem),
                 ],
