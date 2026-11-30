@@ -152,4 +152,52 @@ class TextStyles {
     height: 1.2,
     letterSpacing: 0.4,
   );
+
+  // Home / Scan Result
+  static TextStyle get font10LightWhiteJetBrainsMonoTracking22 => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 10.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.textPrimary.withValues(alpha: 0.8),
+    height: 1.5,
+    letterSpacing: 2.2,
+  );
+  static TextStyle get font36WhiteInterTightSemiBold => TextStyle(
+    fontFamily: interTight,
+    fontSize: 36.sp,
+    fontWeight: FontWeightHelper.semiBold,
+    color: ColorsManager.textPrimary,
+    height: 34.2 / 36,
+    letterSpacing: -0.9,
+  );
+  static TextStyle get font14WhiteJetBrainsMonoRegular => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 14.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.textPrimary,
+    height: 20 / 14,
+  );
+  static TextStyle get font14AccentAmberInterTightMedium => TextStyle(
+    fontFamily: interTight,
+    fontSize: 14.sp,
+    fontWeight: FontWeightHelper.medium,
+    color: ColorsManager.accentAmber,
+    height: 20 / 14,
+    letterSpacing: 1.96,
+  );
+  static TextStyle get font12AccentAmberJetBrainsMonoRegular => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 12.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.accentAmber,
+    height: 16 / 12,
+  );
+  static TextStyle get font11GreyJetBrainsMonoTracking198 => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 11.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.textSecondary,
+    height: 16.5 / 11,
+    letterSpacing: 1.98,
+  );
 }

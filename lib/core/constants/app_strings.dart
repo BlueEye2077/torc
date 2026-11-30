@@ -52,6 +52,14 @@ class AppStrings {
   static const String analyzingSubtitle = 'ON-DEVICE · NEURAL ENGINE';
   static const String cancel = 'CANCEL';
 
+  // Home / Scan Result
+  static const String statusIdentified = 'IDENTIFIED';
+  static const String confidence = 'CONFIDENCE';
+  static const String partCode = 'PART CODE';
+  static const String searchThisPart = 'SEARCH THIS PART';
+  static const String rightArrow = '→';
+  static const String newScan = 'NEW SCAN';
+
   // Bottom Navigation
   static const String navCamera = 'CAMERA';
   static const String navLibrary = 'LIBRARY';
@@ -82,4 +90,6 @@ class AppStrings {
       'Unable to read local part catalog data.';
   static const String errorUnexpected =
       'Something went wrong. Please try again.';
+  static const String errorLaunchBrowser =
+      'Could not open web browser. Please try again.';
 }
