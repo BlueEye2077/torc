@@ -6,8 +6,13 @@ import 'package:torc/core/theming/text_styles.dart';
 
 class ReadyStatusBadge extends StatefulWidget {
   final String label;
+  final TextStyle? textStyle;
 
-  const ReadyStatusBadge({super.key, this.label = AppStrings.statusReady});
+  const ReadyStatusBadge({
+    super.key,
+    this.label = AppStrings.statusReady,
+    this.textStyle,
+  });
 
   @override
   State<ReadyStatusBadge> createState() => _ReadyStatusBadgeState();
@@ -59,7 +64,7 @@ class _ReadyStatusBadgeState extends State<ReadyStatusBadge>
         horizontalSpace(8),
         Text(
           widget.label,
-          style: TextStyles.font10GreyJetBrainsMonoTracking22,
+          style: widget.textStyle ?? TextStyles.font10GreyJetBrainsMonoTracking22,
         ),
       ],
     );

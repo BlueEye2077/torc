@@ -54,6 +54,8 @@ dependencies:
   image: ^4.13.1
   # A Flutter plugin for Android, iOS and Web supports cropping images
   image_cropper: ^14.0.0
+  # Flutter plugin for launching URLs in the mobile browser
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
