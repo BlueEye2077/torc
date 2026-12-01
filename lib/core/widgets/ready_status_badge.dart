@@ -6,11 +6,13 @@ import 'package:torc/core/theming/text_styles.dart';
 
 class ReadyStatusBadge extends StatefulWidget {
   final String label;
+  final Color color;
   final TextStyle? textStyle;
 
   const ReadyStatusBadge({
     super.key,
     this.label = AppStrings.statusReady,
+    this.color = ColorsManager.accentAmber,
     this.textStyle,
   });
 
@@ -52,19 +54,22 @@ class _ReadyStatusBadgeState extends State<ReadyStatusBadge>
           child: Container(
             width: 6,
             height: 6,
-            decoration: const BoxDecoration(
-              boxShadow: [
-                BoxShadow(color: ColorsManager.accentAmber, blurRadius: 6),
-              ],
+            decoration: BoxDecoration(
+              boxShadow: [BoxShadow(color: widget.color, blurRadius: 6)],
               shape: BoxShape.circle,
-              color: ColorsManager.accentAmber,
+              color: widget.color,
             ),
           ),
         ),
         horizontalSpace(8),
-        Text(
-          widget.label,
-          style: widget.textStyle ?? TextStyles.font10GreyJetBrainsMonoTracking22,
+        Flexible(
+          child: Text(
+            widget.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style:
+                widget.textStyle ?? TextStyles.font10GreyJetBrainsMonoTracking22,
+          ),
         ),
       ],
     );

@@ -200,4 +200,29 @@ class TextStyles {
     height: 16.5 / 11,
     letterSpacing: 1.98,
   );
+
+  // Dialogs
+  static TextStyle get font10ErrorRedJetBrainsMonoTracking22 => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 10.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.errorRed,
+    height: 1.5,
+    letterSpacing: 2.2,
+  );
+  static TextStyle get font24WhiteInterTightSemiBold => TextStyle(
+    fontFamily: interTight,
+    fontSize: 24.sp,
+    fontWeight: FontWeightHelper.semiBold,
+    color: ColorsManager.textPrimary,
+    height: 1.15,
+    letterSpacing: -0.6,
+  );
+  static TextStyle get font13LightWhiteJetBrainsMonoRegular => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 13.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.textPrimary.withValues(alpha: 0.85),
+    height: 1.65,
+  );
 }

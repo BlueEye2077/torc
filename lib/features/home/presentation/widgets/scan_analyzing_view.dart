@@ -5,7 +5,7 @@ import 'package:torc/core/constants/app_strings.dart';
 import 'package:torc/core/helpers/spacing.dart';
 import 'package:torc/core/theming/colors_manager.dart';
 import 'package:torc/core/theming/text_styles.dart';
-import 'package:torc/features/home/presentation/widgets/ready_status_badge.dart';
+import 'package:torc/core/widgets/ready_status_badge.dart';
 import 'package:torc/features/home/presentation/widgets/scanner_reticle_frame.dart';
 import 'package:torc/features/home/presentation/widgets/subtle_grid_background.dart';
 

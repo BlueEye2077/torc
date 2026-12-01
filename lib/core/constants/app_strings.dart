@@ -66,6 +66,12 @@ class AppStrings {
   static const String navSystem = 'SYSTEM';
 
   // Errors
+  static const String errorBadge = 'SYSTEM ALERT';
+  static const String errorCodeTag = 'ERR';
+  static const String errorDialogTitle = 'Scan Interrupted';
+  static const String errorBrowserTitle = 'Unable to Open Link';
+  static const String dismiss = 'DISMISS';
+  static const String closeCross = '×';
   static const String errorCameraDenied =
       'Camera permission denied. Please allow camera access in Settings.';
   static const String errorPhotoDenied =

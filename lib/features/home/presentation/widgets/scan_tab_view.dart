@@ -5,7 +5,7 @@ import 'package:torc/core/helpers/spacing.dart';
 import 'package:torc/core/theming/text_styles.dart';
 import 'package:torc/features/home/presentation/widgets/capture_shutter_button.dart';
 import 'package:torc/features/home/presentation/widgets/choose_from_library_button.dart';
-import 'package:torc/features/home/presentation/widgets/ready_status_badge.dart';
+import 'package:torc/core/widgets/ready_status_badge.dart';
 import 'package:torc/features/home/presentation/widgets/subtle_grid_background.dart';
 import 'package:torc/features/home/presentation/widgets/torc_brand_wordmark.dart';
 
