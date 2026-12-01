@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/helpers/spacing.dart';
-import 'torc_onboarding_custom_button.dart';
+import '../../../../core/widgets/torc_outlined_button.dart';
 
 class OnboardingFooter extends StatelessWidget {
   final String buttonTitle;
@@ -25,8 +25,8 @@ class OnboardingFooter extends StatelessWidget {
           topWidget!,
           verticalSpace(20),
         ],
-        TorcOnboardingCustomButton(
-          buttonTitle: buttonTitle,
+        TorcOutlinedButton(
+          label: buttonTitle,
           onPressed: onPressed,
         ),
       ],

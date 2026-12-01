@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:torc/core/constants/app_strings.dart';
 import 'package:torc/core/helpers/spacing.dart';
-import 'package:torc/core/theming/colors_manager.dart';
 import 'package:torc/core/theming/text_styles.dart';
+import 'package:torc/core/widgets/torc_outlined_button.dart';
 import 'package:torc/features/home/domain/entities/analysis_result_entity.dart';
 import 'package:torc/features/home/presentation/widgets/scan_result_hero_header.dart';
 import 'package:torc/features/home/presentation/widgets/scan_result_specs_grid.dart';
@@ -61,8 +61,10 @@ class ScanResultView extends StatelessWidget {
                         ),
                         verticalSpace(16),
                         const Spacer(),
-                        _TorcSearchButton(
-                          onSearchPartPressed: onSearchPartPressed,
+                        TorcOutlinedButton(
+                          label: AppStrings.searchThisPart,
+                          trailingSymbol: AppStrings.rightArrow,
+                          onPressed: onSearchPartPressed,
                         ),
                         verticalSpace(8),
                         _NewScanButton(onNewScanPressed: onNewScanPressed),
@@ -109,50 +111,6 @@ class _NewScanButton extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _TorcSearchButton extends StatelessWidget {
-  final VoidCallback onSearchPartPressed;
-
-  const _TorcSearchButton({required this.onSearchPartPressed});
-
-  @override
-  Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: () {
-        HapticFeedback.lightImpact();
-        onSearchPartPressed();
-      },
-      style: OutlinedButton.styleFrom(
-        foregroundColor: ColorsManager.accentAmber,
-        overlayColor: ColorsManager.accentAmber.withValues(alpha: 0.15),
-        minimumSize: const Size(double.infinity, 48),
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        side: const BorderSide(color: ColorsManager.accentAmber, width: 1),
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Flexible(
-            child: Text(
-              AppStrings.searchThisPart,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyles.font14AccentAmberInterTightMedium,
-            ),
-          ),
-          horizontalSpace(8),
-          Text(
-            AppStrings.rightArrow,
-            semanticsLabel: '',
-            style: TextStyles.font12AccentAmberJetBrainsMonoRegular,
-          ),
-        ],
       ),
     );
   }
