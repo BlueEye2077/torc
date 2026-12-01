@@ -3,6 +3,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:torc/core/constants/app_strings.dart';
 import 'package:torc/core/helpers/url_launcher_helper.dart';
+import 'package:torc/core/widgets/torc_error_dialog.dart';
 import 'package:torc/features/home/presentation/cubit/scan_cubit.dart';
 import 'package:torc/features/home/presentation/cubit/scan_state.dart';
 import 'package:torc/features/home/presentation/widgets/scan_analyzing_view.dart';
@@ -21,6 +22,7 @@ class CameraScanTab extends StatefulWidget {
 class _CameraScanTabState extends State<CameraScanTab> {
   late final Widget _scanTab;
   bool _isLaunchingSearch = false;
+  bool _isErrorDialogOpen = false;
 
   @override
   void initState() {
@@ -52,22 +54,38 @@ class _CameraScanTabState extends State<CameraScanTab> {
         searchQuery,
       );
       if (!launched && mounted) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            const SnackBar(content: Text(AppStrings.errorLaunchBrowser)),
-          );
+        await _showErrorDialog(
+          AppStrings.errorLaunchBrowser,
+          title: AppStrings.errorBrowserTitle,
+        );
       }
     } finally {
       _isLaunchingSearch = false;
     }
   }
 
+  Future<void> _showErrorDialog(
+    String message, {
+    String title = AppStrings.errorDialogTitle,
+    bool resetOnDismiss = false,
+  }) async {
+    if (_isErrorDialogOpen || !mounted) return;
+    _isErrorDialogOpen = true;
+    try {
+      await TorcErrorDialog.show(context, title: title, message: message);
+    } finally {
+      _isErrorDialogOpen = false;
+    }
+    if (resetOnDismiss &&
+        mounted &&
+        context.read<ScanCubit>().state is ScanError) {
+      _onResetScanPressed();
+    }
+  }
+
   void _handleStateListener(BuildContext context, ScanState state) {
-    // todo: show the error message in a beautiful dialog
     if (state is ScanError) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(state.message)));
+      _showErrorDialog(state.message, resetOnDismiss: true);
     }
   }
 
