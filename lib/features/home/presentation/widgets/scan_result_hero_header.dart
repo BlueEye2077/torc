@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:torc/core/constants/app_strings.dart';
 import 'package:torc/core/theming/colors_manager.dart';
 import 'package:torc/core/theming/text_styles.dart';
-import 'package:torc/features/home/presentation/widgets/ready_status_badge.dart';
+import 'package:torc/core/widgets/ready_status_badge.dart';
 
 class ScanResultHeroHeader extends StatelessWidget {
   final String imagePath;
