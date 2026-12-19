@@ -2,9 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:torc/core/constants/app_strings.dart';
-import 'package:torc/core/models/errors/app_exception.dart';
-import 'package:torc/core/models/errors/error_model.dart';
+import 'package:sqflite/sqflite.dart';
+
+import '../../constants/app_strings.dart';
+import 'app_exception.dart';
+import 'error_model.dart';
 
 class AppErrorHandler {
   AppErrorHandler._();
@@ -17,6 +19,9 @@ class AppErrorHandler {
 
     return switch (error) {
       AppException() => _handleAppException(error),
+      DatabaseException() => const AppErrorModel(
+        AppStrings.errorDatabaseFailed,
+      ),
       PlatformException() => _handlePlatformException(error),
       FileSystemException() => const AppErrorModel(
         AppStrings.errorImageReadFailed,
@@ -39,6 +44,9 @@ class AppErrorHandler {
       ),
       MetadataNotFoundException() => const AppErrorModel(
         AppStrings.errorMetadataNotFound,
+      ),
+      StorageException() => const AppErrorModel(
+        AppStrings.errorImageSaveFailed,
       ),
     };
   }

@@ -37,3 +37,12 @@ final class MetadataNotFoundException extends AppException {
   @override
   String toString() => 'MetadataNotFoundException: $partName';
 }
+
+final class StorageException extends AppException {
+  final Object? cause;
+  const StorageException([this.cause]);
+
+  @override
+  String toString() =>
+      cause == null ? 'StorageException' : 'StorageException: $cause';
+}
