@@ -1,11 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:torc/core/helpers/nullable_extensions.dart';
-import 'package:torc/core/models/result.dart';
-import 'package:torc/features/home/domain/entities/analysis_result_entity.dart';
-import 'package:torc/features/home/domain/usecases/classify_part_usecase.dart';
-import 'package:torc/features/home/domain/usecases/pick_part_image_usecase.dart';
-import 'package:torc/features/home/presentation/cubit/scan_state.dart';
+
+import '../../../../core/entities/analysis_result_entity.dart';
+import '../../../../core/helpers/nullable_extensions.dart';
+import '../../../../core/models/result.dart';
+import '../../domain/usecases/classify_part_usecase.dart';
+import '../../domain/usecases/pick_part_image_usecase.dart';
+import 'scan_state.dart';
 
 class ScanCubit extends Cubit<ScanState> {
   ScanCubit(this._pickPartImageUseCase, this._classifyPartUseCase)

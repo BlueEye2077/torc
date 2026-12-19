@@ -225,4 +225,49 @@ class TextStyles {
     color: ColorsManager.textPrimary.withValues(alpha: 0.85),
     height: 1.65,
   );
+
+  // Library
+  static TextStyle get font12GreyJetBrainsMonoRegular => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 12.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.textSecondary,
+    height: 16 / 12,
+  );
+  static TextStyle get font14WhiteInterTightMedium => TextStyle(
+    fontFamily: interTight,
+    fontSize: 14.sp,
+    fontWeight: FontWeightHelper.medium,
+    color: ColorsManager.textPrimary,
+    height: 19.25 / 14,
+  );
+  static TextStyle get font10GreyJetBrainsMonoTracking14 => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 10.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.textSecondary,
+    height: 1.5,
+    letterSpacing: 1.4,
+  );
+  static TextStyle get font14AccentAmberJetBrainsMonoRegular => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 14.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.accentAmber,
+    height: 20 / 14,
+  );
+  static TextStyle get font14GreyJetBrainsMonoTall => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 14.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.textSecondary,
+    height: 20 / 14,
+  );
+  static TextStyle get font10GreyJetBrainsMonoCompact => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 10.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.textSecondary,
+    height: 12.5 / 10,
+  );
 }

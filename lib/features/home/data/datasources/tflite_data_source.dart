@@ -5,9 +5,10 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:image/image.dart' as img;
 import 'package:tflite_flutter/tflite_flutter.dart';
-import 'package:torc/core/constants/app_assets.dart';
-import 'package:torc/core/models/errors/app_exception.dart';
-import 'package:torc/features/home/data/models/analysis_result_model.dart';
+
+import '../../../../core/constants/app_assets.dart';
+import '../../../../core/models/errors/app_exception.dart';
+import '../models/analysis_result_model.dart';
 
 class TFLiteDataSource {
   Interpreter? _interpreter;

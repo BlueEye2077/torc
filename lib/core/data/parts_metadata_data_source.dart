@@ -1,9 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
-import 'package:torc/core/constants/app_assets.dart';
-import 'package:torc/core/models/errors/app_exception.dart';
-import 'package:torc/features/home/data/models/part_metadata_model.dart';
+
+import '../constants/app_assets.dart';
+import '../models/errors/app_exception.dart';
+import '../models/part_metadata_model.dart';
 
 class PartsMetadataDataSource {
   Map<String, PartMetadataModel>? _metaDataCatalog;

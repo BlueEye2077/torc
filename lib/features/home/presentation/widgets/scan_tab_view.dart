@@ -1,13 +1,14 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:torc/core/constants/app_strings.dart';
-import 'package:torc/core/helpers/spacing.dart';
-import 'package:torc/core/theming/text_styles.dart';
-import 'package:torc/features/home/presentation/widgets/capture_shutter_button.dart';
-import 'package:torc/features/home/presentation/widgets/choose_from_library_button.dart';
-import 'package:torc/core/widgets/ready_status_badge.dart';
-import 'package:torc/features/home/presentation/widgets/subtle_grid_background.dart';
-import 'package:torc/features/home/presentation/widgets/torc_brand_wordmark.dart';
+
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/helpers/spacing.dart';
+import '../../../../core/theming/text_styles.dart';
+import '../../../../core/widgets/ready_status_badge.dart';
+import 'capture_shutter_button.dart';
+import 'choose_from_library_button.dart';
+import 'subtle_grid_background.dart';
+import 'torc_brand_wordmark.dart';
 
 class ScanTabView extends StatelessWidget {
   final VoidCallback onCapturePressed;

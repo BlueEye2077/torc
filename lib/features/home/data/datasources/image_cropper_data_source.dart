@@ -1,6 +1,7 @@
 import 'package:image_cropper/image_cropper.dart';
-import 'package:torc/core/constants/app_strings.dart';
-import 'package:torc/core/theming/colors_manager.dart';
+
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/theming/colors_manager.dart';
 
 class ImageCropperDataSource {
   final ImageCropper _imageCropper;

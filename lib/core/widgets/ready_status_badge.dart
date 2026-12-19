@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:torc/core/constants/app_strings.dart';
-import 'package:torc/core/helpers/spacing.dart';
-import 'package:torc/core/theming/colors_manager.dart';
-import 'package:torc/core/theming/text_styles.dart';
+
+import '../constants/app_strings.dart';
+import '../helpers/spacing.dart';
+import '../theming/colors_manager.dart';
+import '../theming/text_styles.dart';
 
 class ReadyStatusBadge extends StatefulWidget {
   final String label;

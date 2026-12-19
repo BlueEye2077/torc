@@ -1,11 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:torc/core/constants/app_strings.dart';
-import 'package:torc/core/di/dependency_injection.dart';
-import 'package:torc/core/routing/routes.dart';
-import 'package:torc/features/home/presentation/cubit/scan_cubit.dart';
-import 'package:torc/features/home/presentation/screens/home_screen.dart';
-import 'package:torc/features/onboarding/presentation/screens/onboarding_screen.dart';
+
+import '../../features/home/presentation/cubit/scan_cubit.dart';
+import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/library/presentation/cubit/library_cubit.dart';
+import '../../features/library/presentation/screens/library_scan_detail_screen.dart';
+import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
+import '../constants/app_strings.dart';
+import '../di/dependency_injection.dart';
+import 'routes.dart';
 
 class AppRouter {
   const AppRouter();
@@ -16,11 +19,25 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const OnboardingScreen());
       case Routes.homeScreen:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (_) => getIt<ScanCubit>(),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => getIt<ScanCubit>()),
+              BlocProvider(
+                create: (_) => getIt<LibraryCubit>()..loadScanHistory(),
+              ),
+            ],
             child: const HomeScreen(),
           ),
         );
+      case Routes.libraryScanDetailScreen:
+        if (settings.arguments case final LibraryScanDetailArgs args) {
+          return LibraryScanDetailScreen.route(
+            result: args.result,
+            heroTag: args.heroTag,
+            settings: settings,
+          );
+        }
+        return null;
       default:
         return null;
     }

@@ -1,4 +1,4 @@
-import 'package:torc/features/home/domain/entities/analysis_result_entity.dart';
+import '../entities/analysis_result_entity.dart';
 
 class PartMetadataModel {
   final String displayName;

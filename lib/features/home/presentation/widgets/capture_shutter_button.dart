@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:torc/core/theming/colors_manager.dart';
+
+import '../../../../core/theming/colors_manager.dart';
 
 /// Circular camera shutter trigger in the center of the Scan tab.
 class CaptureShutterButton extends StatefulWidget {

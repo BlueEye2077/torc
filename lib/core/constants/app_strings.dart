@@ -34,7 +34,7 @@ class AppStrings {
   // Onboarding — Camera Permission
   static const String cameraRequired = 'Camera Required';
   static const String cameraPermissionDescription =
-      'Torc uses your camera to photograph parts. No images are stored or transmitted.';
+      'Torc uses your camera to photograph parts. All scans stay on your device — nothing is transmitted.';
   static const String allowAndBegin = "LET'S GO!";
 
   // Home / Scan
@@ -64,6 +64,23 @@ class AppStrings {
   static const String navCamera = 'CAMERA';
   static const String navLibrary = 'LIBRARY';
   static const String navSystem = 'SYSTEM';
+
+  // Library
+  static const String libraryTitle = 'Library';
+  static const String scanSingular = 'SCAN';
+  static const String scansPlural = 'SCANS';
+  static const String libraryColPart = 'PART';
+  static const String libraryColConf = 'CONF';
+  static const String libraryColLogged = 'LOGGED';
+  static const String libraryEmptyTitle = 'NO SCANS LOGGED';
+  static const String libraryEmptySubtitle =
+      'Parts you identify with Torc are logged here automatically.';
+  static const String libraryScanPart = 'SCAN A PART';
+  static const String libraryDelete = 'DELETE';
+  static const String libraryRetry = 'RETRY';
+  static const String libraryErrorTitle = 'Library Error';
+  static const String backToLibrary = 'BACK TO LIBRARY';
+  static const String loggedSeparator = ' · ';
 
   // Errors
   static const String errorBadge = 'SYSTEM ALERT';
@@ -98,4 +115,8 @@ class AppStrings {
       'Something went wrong. Please try again.';
   static const String errorLaunchBrowser =
       'Could not open web browser. Please try again.';
+  static const String errorDatabaseFailed =
+      'Could not access local scan library. Please try again.';
+  static const String errorImageSaveFailed =
+      'Could not save the scanned image to device storage.';
 }

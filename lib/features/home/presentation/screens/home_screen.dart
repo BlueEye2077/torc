@@ -1,9 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:torc/core/constants/app_strings.dart';
-import 'package:torc/core/theming/text_styles.dart';
-import 'package:torc/features/home/presentation/widgets/camera_scan_tab.dart';
-import 'package:torc/features/home/presentation/widgets/home_bottom_nav_bar.dart';
+
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/theming/text_styles.dart';
+import '../../../library/presentation/widgets/library_tab.dart';
+import '../widgets/camera_scan_tab.dart';
+import '../widgets/home_bottom_nav_bar.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -42,7 +44,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   enabled: currentIndex == 0,
                   child: CameraScanTab(isActive: currentIndex == 0),
                 ),
-                const _TabPlaceholder(label: AppStrings.navLibrary),
+                TickerMode(
+                  enabled: currentIndex == 1,
+                  child: LibraryTab(
+                    isActive: currentIndex == 1,
+                    onScanPartPressed: () => _currentTabNotifier.value = 0,
+                  ),
+                ),
                 const _TabPlaceholder(label: AppStrings.navSystem),
               ],
             ),
