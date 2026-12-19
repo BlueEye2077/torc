@@ -1,4 +1,4 @@
-import 'package:torc/features/home/domain/entities/analysis_result_entity.dart';
+import '../../../../core/entities/analysis_result_entity.dart';
 
 sealed class ScanState {
   const ScanState();

@@ -1,13 +1,14 @@
 import 'package:image_picker/image_picker.dart';
-import 'package:torc/core/helpers/nullable_extensions.dart';
-import 'package:torc/core/models/errors/app_error_handler.dart';
-import 'package:torc/core/models/result.dart';
-import 'package:torc/features/home/data/datasources/image_cropper_data_source.dart';
-import 'package:torc/features/home/data/datasources/image_picker_data_source.dart';
-import 'package:torc/features/home/data/datasources/parts_metadata_data_source.dart';
-import 'package:torc/features/home/data/datasources/tflite_data_source.dart';
-import 'package:torc/features/home/domain/entities/analysis_result_entity.dart';
-import 'package:torc/features/home/domain/repos/scan_repository.dart';
+
+import '../../../../core/data/parts_metadata_data_source.dart';
+import '../../../../core/entities/analysis_result_entity.dart';
+import '../../../../core/helpers/nullable_extensions.dart';
+import '../../../../core/models/errors/app_error_handler.dart';
+import '../../../../core/models/result.dart';
+import '../../domain/repos/scan_repository.dart';
+import '../datasources/image_cropper_data_source.dart';
+import '../datasources/image_picker_data_source.dart';
+import '../datasources/tflite_data_source.dart';
 
 class ScanRepositoryImpl implements ScanRepository {
   final ImagePickerDataSource _imagePickerDataSource;
