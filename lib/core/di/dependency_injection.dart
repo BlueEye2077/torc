@@ -1,19 +1,37 @@
 import 'package:get_it/get_it.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:torc/features/home/data/datasources/image_cropper_data_source.dart';
-import 'package:torc/features/home/data/datasources/image_picker_data_source.dart';
-import 'package:torc/features/home/data/datasources/parts_metadata_data_source.dart';
-import 'package:torc/features/home/data/datasources/tflite_data_source.dart';
-import 'package:torc/features/home/data/repos/scan_repository_impl.dart';
-import 'package:torc/features/home/domain/repos/scan_repository.dart';
-import 'package:torc/features/home/domain/usecases/classify_part_usecase.dart';
-import 'package:torc/features/home/domain/usecases/pick_part_image_usecase.dart';
-import 'package:torc/features/home/presentation/cubit/scan_cubit.dart';
+
+import '../../features/home/data/datasources/image_cropper_data_source.dart';
+import '../../features/home/data/datasources/image_picker_data_source.dart';
+import '../../features/home/data/datasources/tflite_data_source.dart';
+import '../../features/home/data/repos/scan_repository_impl.dart';
+import '../../features/home/domain/repos/scan_repository.dart';
+import '../../features/home/domain/usecases/classify_part_usecase.dart';
+import '../../features/home/domain/usecases/pick_part_image_usecase.dart';
+import '../../features/home/presentation/cubit/scan_cubit.dart';
+import '../../features/library/data/datasources/library_local_data_source.dart';
+import '../../features/library/data/datasources/scan_image_storage.dart';
+import '../../features/library/data/repos/library_repository_impl.dart';
+import '../../features/library/domain/repos/library_repository.dart';
+import '../../features/library/domain/usecases/delete_scan_history_usecase.dart';
+import '../../features/library/domain/usecases/get_scan_detail_usecase.dart';
+import '../../features/library/domain/usecases/get_scan_history_usecase.dart';
+import '../../features/library/domain/usecases/save_scan_history_usecase.dart';
+import '../../features/library/presentation/cubit/library_cubit.dart';
+import '../data/parts_metadata_data_source.dart';
+import '../database/torc_database.dart';
 
 final getIt = GetIt.instance;
 
 void setupGetIt() {
+  // Core Database
+  getIt.registerLazySingleton<TorcDatabase>(
+    () => TorcDatabase(),
+    dispose: (db) => db.closeDatabase(),
+  );
+
+  // Home / Scan
   getIt.registerLazySingleton<ImagePicker>(() => ImagePicker());
   getIt.registerLazySingleton<ImagePickerDataSource>(
     () => ImagePickerDataSource(getIt<ImagePicker>()),
@@ -26,7 +44,6 @@ void setupGetIt() {
     () => PartsMetadataDataSource(),
   );
   getIt.registerLazySingleton<ImageCropper>(() => ImageCropper());
-  
   getIt.registerLazySingleton<ImageCropperDataSource>(
     () => ImageCropperDataSource(getIt<ImageCropper>()),
   );
@@ -47,5 +64,38 @@ void setupGetIt() {
   getIt.registerFactory<ScanCubit>(
     () =>
         ScanCubit(getIt<PickPartImageUseCase>(), getIt<ClassifyPartUseCase>()),
+  );
+
+  // Library
+  getIt.registerLazySingleton<LibraryLocalDataSource>(
+    () => LibraryLocalDataSource(getIt<TorcDatabase>()),
+  );
+  getIt.registerLazySingleton<ScanImageStorage>(() => ScanImageStorage());
+  getIt.registerLazySingleton<LibraryRepository>(
+    () => LibraryRepositoryImpl(
+      getIt<LibraryLocalDataSource>(),
+      getIt<ScanImageStorage>(),
+      getIt<PartsMetadataDataSource>(),
+    ),
+  );
+  getIt.registerLazySingleton<GetScanHistoryUseCase>(
+    () => GetScanHistoryUseCase(getIt<LibraryRepository>()),
+  );
+  getIt.registerLazySingleton<SaveScanHistoryUseCase>(
+    () => SaveScanHistoryUseCase(getIt<LibraryRepository>()),
+  );
+  getIt.registerLazySingleton<DeleteScanHistoryUseCase>(
+    () => DeleteScanHistoryUseCase(getIt<LibraryRepository>()),
+  );
+  getIt.registerLazySingleton<GetScanDetailUseCase>(
+    () => GetScanDetailUseCase(getIt<LibraryRepository>()),
+  );
+  getIt.registerFactory<LibraryCubit>(
+    () => LibraryCubit(
+      getIt<GetScanHistoryUseCase>(),
+      getIt<DeleteScanHistoryUseCase>(),
+      getIt<SaveScanHistoryUseCase>(),
+      getIt<GetScanDetailUseCase>(),
+    ),
   );
 }

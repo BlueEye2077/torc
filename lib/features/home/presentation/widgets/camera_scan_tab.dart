@@ -1,14 +1,16 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:torc/core/constants/app_strings.dart';
-import 'package:torc/core/helpers/url_launcher_helper.dart';
-import 'package:torc/core/widgets/torc_error_dialog.dart';
-import 'package:torc/features/home/presentation/cubit/scan_cubit.dart';
-import 'package:torc/features/home/presentation/cubit/scan_state.dart';
-import 'package:torc/features/home/presentation/widgets/scan_analyzing_view.dart';
-import 'package:torc/features/home/presentation/widgets/scan_result_view.dart';
-import 'package:torc/features/home/presentation/widgets/scan_tab_view.dart';
+
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/helpers/url_launcher_helper.dart';
+import '../../../../core/widgets/scan_result_view.dart';
+import '../../../../core/widgets/torc_error_dialog.dart';
+import '../../../library/presentation/cubit/library_cubit.dart';
+import '../cubit/scan_cubit.dart';
+import '../cubit/scan_state.dart';
+import 'scan_analyzing_view.dart';
+import 'scan_tab_view.dart';
 
 class CameraScanTab extends StatefulWidget {
   final bool isActive;
@@ -86,6 +88,15 @@ class _CameraScanTabState extends State<CameraScanTab> {
   void _handleStateListener(BuildContext context, ScanState state) {
     if (state is ScanError) {
       _showErrorDialog(state.message, resetOnDismiss: true);
+    } else if (state is ScanSuccess) {
+      final result = state.result;
+      context.read<LibraryCubit>().saveScan(
+        partName: result.partName,
+        displayName: result.displayName,
+        system: result.system,
+        confidence: result.confidence,
+        sourceImagePath: result.imagePath,
+      );
     }
   }
 
@@ -111,7 +122,7 @@ class _CameraScanTabState extends State<CameraScanTab> {
         key: ValueKey('result_${result.imagePath}'),
         result: result,
         onSearchPartPressed: () => _onSearchPartPressed(result.searchQuery),
-        onNewScanPressed: _onResetScanPressed,
+        onSecondaryActionPressed: _onResetScanPressed,
       ),
       _ => _scanTab,
     };
