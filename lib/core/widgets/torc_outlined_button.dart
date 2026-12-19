@@ -3,9 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:torc/core/helpers/spacing.dart';
-import 'package:torc/core/theming/colors_manager.dart';
-import 'package:torc/core/theming/text_styles.dart';
+
+import '../helpers/spacing.dart';
+import '../theming/colors_manager.dart';
+import '../theming/text_styles.dart';
 
 class TorcOutlinedButton extends StatelessWidget {
   final String label;

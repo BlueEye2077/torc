@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:torc/core/theming/colors_manager.dart';
+
+import '../../../../core/theming/colors_manager.dart';
 
 class SubtleGridBackground extends StatelessWidget {
   const SubtleGridBackground({super.key});

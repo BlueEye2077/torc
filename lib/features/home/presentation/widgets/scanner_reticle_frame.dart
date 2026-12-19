@@ -2,7 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:torc/core/theming/colors_manager.dart';
+
+import '../../../../core/theming/colors_manager.dart';
 
 class ScannerReticleFrame extends StatefulWidget {
   final String imagePath;

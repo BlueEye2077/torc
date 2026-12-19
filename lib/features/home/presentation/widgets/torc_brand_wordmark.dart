@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:torc/core/constants/app_strings.dart';
-import 'package:torc/core/theming/colors_manager.dart';
-import 'package:torc/core/theming/text_styles.dart';
+
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/theming/colors_manager.dart';
+import '../../../../core/theming/text_styles.dart';
 
 class TorcBrandWordmark extends StatelessWidget {
   const TorcBrandWordmark({super.key});
