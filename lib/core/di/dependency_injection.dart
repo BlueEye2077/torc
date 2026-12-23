@@ -11,16 +11,23 @@ import '../../features/home/domain/usecases/classify_part_usecase.dart';
 import '../../features/home/domain/usecases/pick_part_image_usecase.dart';
 import '../../features/home/presentation/cubit/scan_cubit.dart';
 import '../../features/library/data/datasources/library_local_data_source.dart';
-import '../../features/library/data/datasources/scan_image_storage.dart';
 import '../../features/library/data/repos/library_repository_impl.dart';
 import '../../features/library/domain/repos/library_repository.dart';
+import '../../features/library/domain/usecases/clear_scan_history_usecase.dart';
 import '../../features/library/domain/usecases/delete_scan_history_usecase.dart';
 import '../../features/library/domain/usecases/get_scan_detail_usecase.dart';
 import '../../features/library/domain/usecases/get_scan_history_usecase.dart';
 import '../../features/library/domain/usecases/save_scan_history_usecase.dart';
 import '../../features/library/presentation/cubit/library_cubit.dart';
+import '../../features/system/data/datasources/system_local_data_source.dart';
+import '../../features/system/data/repos/system_repository_impl.dart';
+import '../../features/system/domain/repos/system_repository.dart';
+import '../../features/system/domain/usecases/get_system_info_usecase.dart';
+import '../../features/system/domain/usecases/set_auto_save_scans_usecase.dart';
+import '../../features/system/presentation/cubit/system_cubit.dart';
 import '../data/parts_metadata_data_source.dart';
 import '../database/torc_database.dart';
+import '../storage/scan_image_storage.dart';
 
 final getIt = GetIt.instance;
 
@@ -90,12 +97,40 @@ void setupGetIt() {
   getIt.registerLazySingleton<GetScanDetailUseCase>(
     () => GetScanDetailUseCase(getIt<LibraryRepository>()),
   );
+  getIt.registerLazySingleton<ClearScanHistoryUseCase>(
+    () => ClearScanHistoryUseCase(getIt<LibraryRepository>()),
+  );
   getIt.registerFactory<LibraryCubit>(
     () => LibraryCubit(
       getIt<GetScanHistoryUseCase>(),
       getIt<DeleteScanHistoryUseCase>(),
       getIt<SaveScanHistoryUseCase>(),
       getIt<GetScanDetailUseCase>(),
+      getIt<ClearScanHistoryUseCase>(),
+    ),
+  );
+
+  // System
+  getIt.registerLazySingleton<SystemLocalDataSource>(
+    () => SystemLocalDataSource(
+      getIt<TorcDatabase>(),
+      getIt<ScanImageStorage>(),
+      getIt<PartsMetadataDataSource>(),
+    ),
+  );
+  getIt.registerLazySingleton<SystemRepository>(
+    () => SystemRepositoryImpl(getIt<SystemLocalDataSource>()),
+  );
+  getIt.registerLazySingleton<GetSystemInfoUseCase>(
+    () => GetSystemInfoUseCase(getIt<SystemRepository>()),
+  );
+  getIt.registerLazySingleton<SetAutoSaveScansUseCase>(
+    () => SetAutoSaveScansUseCase(getIt<SystemRepository>()),
+  );
+  getIt.registerFactory<SystemCubit>(
+    () => SystemCubit(
+      getIt<GetSystemInfoUseCase>(),
+      getIt<SetAutoSaveScansUseCase>(),
     ),
   );
 }

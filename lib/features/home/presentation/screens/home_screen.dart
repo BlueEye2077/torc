@@ -1,9 +1,10 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/constants/app_strings.dart';
-import '../../../../core/theming/text_styles.dart';
+import '../../../library/presentation/cubit/library_cubit.dart';
 import '../../../library/presentation/widgets/library_tab.dart';
+import '../../../system/presentation/widgets/system_tab.dart';
 import '../widgets/camera_scan_tab.dart';
 import '../widgets/home_bottom_nav_bar.dart';
 
@@ -51,7 +52,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     onScanPartPressed: () => _currentTabNotifier.value = 0,
                   ),
                 ),
-                const _TabPlaceholder(label: AppStrings.navSystem),
+                TickerMode(
+                  enabled: currentIndex == 2,
+                  child: SystemTab(
+                    isActive: currentIndex == 2,
+                    onClearLibrary: () =>
+                        context.read<LibraryCubit>().clearAllScans(),
+                  ),
+                ),
               ],
             ),
             bottomNavigationBar: HomeBottomNavBar(
@@ -61,20 +69,6 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         },
       ),
-    );
-  }
-}
-
-// TODO: Remove once the actual tabs are implemented.
-class _TabPlaceholder extends StatelessWidget {
-  final String label;
-
-  const _TabPlaceholder({required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text(label, style: TextStyles.font11GreyJetBrainsMonoNav),
     );
   }
 }
