@@ -82,6 +82,51 @@ class AppStrings {
   static const String backToLibrary = 'BACK TO LIBRARY';
   static const String loggedSeparator = ' · ';
 
+  // System
+  static const String systemTitle = 'System';
+  static const String systemStatusOnDevice = 'ON-DEVICE';
+  static const String systemSectionNeuralEngine = '01 · NEURAL ENGINE';
+  static const String systemSectionLocalStorage = '02 · LOCAL STORAGE';
+  static const String systemSectionPreferences = '03 · PREFERENCES';
+  static const String systemSectionAbout = '04 · ABOUT';
+  static const String systemRuntimeLabel = 'RUNTIME';
+  static const String systemRuntimeValue = 'TFLite · On-Device';
+  static const String systemInputTensorLabel = 'INPUT TENSOR';
+  static const String systemInputTensorValue = '224 × 224 · Float32';
+  static const String systemCatalogLabel = 'CATALOG';
+  static const String systemBrowseSupportedParts = 'BROWSE SUPPORTED PARTS';
+  static const String systemLoggedScansLabel = 'LOGGED SCANS';
+  static const String systemDiskUsageLabel = 'DISK USAGE';
+  static const String systemClearLibrary = 'CLEAR SCAN LIBRARY';
+  static const String systemClearingLibrary = 'CLEARING...';
+  static const String systemClearDialogTitle = 'Clear Scan Library?';
+  static const String systemClearDialogConfirm = 'CLEAR ALL';
+  static const String confirmActionBadge = 'CONFIRM ACTION';
+  static const String systemAutoSaveTitle = 'Auto-Save Scans';
+  static const String systemAutoSaveSubtitle =
+      'Automatically log every identified part to Library.';
+  static const String systemHowItWorksTitle = 'How It Works';
+  static const String systemHowItWorksSubtitle =
+      'Review the 3-step part identification guide.';
+  static const String systemAboutVersion = 'V1.0 · ON-DEVICE · 2026';
+  static const String systemAboutPrivacy =
+      '100% OFFLINE — All image analysis and scan history stay strictly on your device. Nothing is transmitted.';
+  static const String systemErrorTitle = 'System Error';
+  static const String errorSavePreference =
+      'Could not save preference. Please try again.';
+  static const String errorStorageAccessFailed =
+      'Could not access local storage. Please try again.';
+  static const String supportedPartsTitle = 'Supported Parts';
+  static const String supportedPartsAll = 'ALL';
+  static const String partSingular = 'PART';
+  static const String partsPlural = 'PARTS';
+  static const String systemSingular = 'SYSTEM';
+  static const String systemsPlural = 'SYSTEMS';
+  static const String gotIt = 'GOT IT';
+
+  static String systemClearDialogMessage(String scansLabel, String sizeLabel) =>
+      'This will permanently remove $scansLabel ($sizeLabel) and all saved thumbnails from this device.';
+
   // Errors
   static const String errorBadge = 'SYSTEM ALERT';
   static const String errorCodeTag = 'ERR';

@@ -46,3 +46,20 @@ final class StorageException extends AppException {
   String toString() =>
       cause == null ? 'StorageException' : 'StorageException: $cause';
 }
+
+final class StorageAccessException extends AppException {
+  final Object? cause;
+  const StorageAccessException([this.cause]);
+
+  @override
+  String toString() => cause == null
+      ? 'StorageAccessException'
+      : 'StorageAccessException: $cause';
+}
+
+final class PreferenceSaveException extends AppException {
+  const PreferenceSaveException();
+
+  @override
+  String toString() => 'PreferenceSaveException: Failed to save preference';
+}
