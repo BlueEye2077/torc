@@ -4,10 +4,10 @@ import '../../../../core/data/parts_metadata_data_source.dart';
 import '../../../../core/entities/analysis_result_entity.dart';
 import '../../../../core/models/errors/app_error_handler.dart';
 import '../../../../core/models/result.dart';
+import '../../../../core/storage/scan_image_storage.dart';
 import '../../domain/entities/scan_history_entity.dart';
 import '../../domain/repos/library_repository.dart';
 import '../datasources/library_local_data_source.dart';
-import '../datasources/scan_image_storage.dart';
 import '../models/scan_history_model.dart';
 
 class LibraryRepositoryImpl implements LibraryRepository {
@@ -15,11 +15,19 @@ class LibraryRepositoryImpl implements LibraryRepository {
   final ScanImageStorage _scanImageStorage;
   final PartsMetadataDataSource _partsMetadataDataSource;
 
-  const LibraryRepositoryImpl(
+  Future<void> _mutationChain = Future<void>.value();
+
+  LibraryRepositoryImpl(
     this._localDataSource,
     this._scanImageStorage,
     this._partsMetadataDataSource,
   );
+
+  Future<T> _runSerialized<T>(Future<T> Function() action) {
+    final Future<T> result = _mutationChain.then((_) => action());
+    _mutationChain = result.then((_) {}, onError: (_) {});
+    return result;
+  }
 
   @override
   Future<Result<List<ScanHistoryEntity>>> getAllScans() async {
@@ -47,7 +55,7 @@ class LibraryRepositoryImpl implements LibraryRepository {
     required String system,
     required double confidence,
     required String sourceImagePath,
-  }) async {
+  }) => _runSerialized(() async {
     String? savedImagePath;
     try {
       savedImagePath = await _scanImageStorage.persistImage(sourceImagePath);
@@ -83,28 +91,46 @@ class LibraryRepositoryImpl implements LibraryRepository {
       }
       return Failure(AppErrorHandler.handle(e, st));
     }
-  }
+  });
 
   @override
-  Future<Result<void>> deleteScan(ScanHistoryEntity scan) async {
-    try {
-      final deletedRows = await _localDataSource.deleteScan(scan.id);
-      if (deletedRows > 0) {
+  Future<Result<void>> deleteScan(ScanHistoryEntity scan) =>
+      _runSerialized(() async {
         try {
-          await _scanImageStorage.deleteImage(scan.imagePath);
-        } catch (cleanupError) {
-          if (kDebugMode) {
-            debugPrint(
-              'Torc image cleanup failed for ${scan.imagePath}: $cleanupError',
-            );
+          final deletedRows = await _localDataSource.deleteScan(scan.id);
+          if (deletedRows > 0) {
+            try {
+              await _scanImageStorage.deleteImage(scan.imagePath);
+            } catch (cleanupError) {
+              if (kDebugMode) {
+                debugPrint(
+                  'Torc image cleanup failed for ${scan.imagePath}: $cleanupError',
+                );
+              }
+            }
           }
+          return const Success(null);
+        } catch (e, st) {
+          return Failure(AppErrorHandler.handle(e, st));
+        }
+      });
+
+  @override
+  Future<Result<void>> clearAllScans() => _runSerialized(() async {
+    try {
+      await _localDataSource.deleteAllScans();
+      try {
+        await _scanImageStorage.clearAllImages();
+      } catch (cleanupError) {
+        if (kDebugMode) {
+          debugPrint('Torc clear-all image cleanup failed: $cleanupError');
         }
       }
       return const Success(null);
     } catch (e, st) {
       return Failure(AppErrorHandler.handle(e, st));
     }
-  }
+  });
 
   @override
   Future<Result<AnalysisResultEntity>> getScanDetails(

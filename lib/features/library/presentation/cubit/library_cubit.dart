@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/entities/analysis_result_entity.dart';
 import '../../../../core/models/result.dart';
 import '../../domain/entities/scan_history_entity.dart';
+import '../../domain/usecases/clear_scan_history_usecase.dart';
 import '../../domain/usecases/delete_scan_history_usecase.dart';
 import '../../domain/usecases/get_scan_detail_usecase.dart';
 import '../../domain/usecases/get_scan_history_usecase.dart';
@@ -14,14 +15,17 @@ class LibraryCubit extends Cubit<LibraryState> {
   final DeleteScanHistoryUseCase _deleteScanHistoryUseCase;
   final SaveScanHistoryUseCase _saveScanHistoryUseCase;
   final GetScanDetailUseCase _getScanDetailUseCase;
+  final ClearScanHistoryUseCase _clearScanHistoryUseCase;
 
   int _loadOperationId = 0;
+  int _clearGeneration = 0;
 
   LibraryCubit(
     this._getScanHistoryUseCase,
     this._deleteScanHistoryUseCase,
     this._saveScanHistoryUseCase,
     this._getScanDetailUseCase,
+    this._clearScanHistoryUseCase,
   ) : super(const LibraryInitial());
 
   Future<void> loadScanHistory() async {
@@ -44,6 +48,7 @@ class LibraryCubit extends Cubit<LibraryState> {
     required double confidence,
     required String sourceImagePath,
   }) async {
+    final int clearGen = _clearGeneration;
     final result = await _saveScanHistoryUseCase(
       partName: partName,
       displayName: displayName,
@@ -51,7 +56,7 @@ class LibraryCubit extends Cubit<LibraryState> {
       confidence: confidence,
       sourceImagePath: sourceImagePath,
     );
-    if (isClosed) return;
+    if (isClosed || clearGen != _clearGeneration) return;
     switch (result) {
       case Success(:final data):
         if (state case LibraryLoaded(:final scanHistoryList)) {
@@ -109,6 +114,20 @@ class LibraryCubit extends Cubit<LibraryState> {
           ),
         ),
       );
+    }
+  }
+
+  Future<String?> clearAllScans() async {
+    final result = await _clearScanHistoryUseCase();
+    if (isClosed) return null;
+    switch (result) {
+      case Success():
+        _loadOperationId++;
+        _clearGeneration++;
+        emit(const LibraryLoaded([]));
+        return null;
+      case Failure(:final error):
+        return error.message;
     }
   }
 
