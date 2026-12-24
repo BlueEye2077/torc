@@ -9,11 +9,15 @@ import '../../domain/usecases/pick_part_image_usecase.dart';
 import 'scan_state.dart';
 
 class ScanCubit extends Cubit<ScanState> {
-  ScanCubit(this._pickPartImageUseCase, this._classifyPartUseCase)
-    : super(const ScanIdle());
+  ScanCubit(
+    this._pickPartImageUseCase,
+    this._classifyPartUseCase, {
+    this._minAnalyzeDuration = const Duration(milliseconds: 700),
+  }) : super(const ScanIdle());
 
   final PickPartImageUseCase _pickPartImageUseCase;
   final ClassifyPartUseCase _classifyPartUseCase;
+  final Duration _minAnalyzeDuration;
 
   // To check if there is any running process before opening a new one
   int _operationId = 0;
@@ -42,8 +46,12 @@ class ScanCubit extends Cubit<ScanState> {
 
   Future<void> _analyzePartImage(String imagePath, int opId) async {
     emit(ScanAnalyzing(imagePath));
-    final Result<AnalysisResultEntity> analysisResult =
-        await _classifyPartUseCase(imagePath);
+    final (Result<AnalysisResultEntity> analysisResult, _) = await (
+      _classifyPartUseCase(imagePath),
+      _minAnalyzeDuration > Duration.zero
+          ? Future<void>.delayed(_minAnalyzeDuration)
+          : Future<void>.value(),
+    ).wait;
     if (isClosed || opId != _operationId) return;
 
     switch (analysisResult) {
@@ -54,7 +62,6 @@ class ScanCubit extends Cubit<ScanState> {
     }
   }
 
-  
   void reset() {
     ++_operationId;
     emit(const ScanIdle());
