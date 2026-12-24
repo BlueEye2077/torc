@@ -68,7 +68,9 @@ dev_dependencies:
     sdk: flutter
   # Recommended Dart & Flutter lint rules
   flutter_lints: ^6.0.0
-  
+  # Native app launcher icon generator
+  flutter_launcher_icons: ^0.14.4
+
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
