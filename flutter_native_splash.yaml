@@ -1,0 +1,11 @@
+flutter_native_splash:
+  web: false
+
+  # IOS and Android below 12
+  color: "#0E0D0C"
+  image: assets/images/splash/splash_screen_below_12.png
+
+  # Android 12 and above
+  android_12:
+    color: "#0E0D0C"
+    image: assets/images/splash/splash_screen_above_12.png
