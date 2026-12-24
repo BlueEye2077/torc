@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
+
+import '../models/errors/app_exception.dart';
 
 abstract final class ScanHistoryTable {
   static const String tableName = 'scan_history';
@@ -60,6 +64,29 @@ class TorcDatabase {
         ${ScanHistoryTable.colId} DESC
       )
     ''');
+  }
+
+  Future<int> getDatabaseSizeBytes() async {
+    final String databasePath = join(
+      await getDatabasesPath(),
+      _databaseFileName,
+    );
+    // Calculate the total size of the database file and its sidecar files (if any).
+    const List<String> sidecarSuffixes = ['', '-wal', '-shm', '-journal'];
+    int totalBytes = 0;
+    for (final String suffix in sidecarSuffixes) {
+      final File file = File('$databasePath$suffix');
+      try {
+        if (await file.exists()) {
+          totalBytes += await file.length();
+        }
+      } on PathNotFoundException {
+        // Sidecar file may be removed by SQLite concurrently.
+      } on FileSystemException catch (e, st) {
+        Error.throwWithStackTrace(StorageAccessException(e), st);
+      }
+    }
+    return totalBytes;
   }
 
   Future<void> closeDatabase() async {

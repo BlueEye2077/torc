@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../../../../core/database/torc_database.dart';
 import '../models/scan_history_model.dart';
 
@@ -28,5 +30,20 @@ class LibraryLocalDataSource {
       where: '${ScanHistoryTable.colId} = ?',
       whereArgs: [id],
     );
+  }
+
+  Future<int> deleteAllScans() async {
+    final db = await _torcDatabase.database;
+    final int deletedCount = await db.delete(ScanHistoryTable.tableName);
+    if (deletedCount > 0) {
+      try {
+        await db.execute('VACUUM');
+      } catch (e) {
+        if (kDebugMode) {
+          debugPrint('Torc database VACUUM failed: $e');
+        }
+      }
+    }
+    return deletedCount;
   }
 }

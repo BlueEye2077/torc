@@ -270,4 +270,21 @@ class TextStyles {
     color: ColorsManager.textSecondary,
     height: 12.5 / 10,
   );
+
+  // System
+  static TextStyle get font12WhiteJetBrainsMonoRegular => TextStyle(
+    fontFamily: jetBrainsMono,
+    fontSize: 12.sp,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.textPrimary,
+    height: 16 / 12,
+  );
+  static TextStyle get font28WhiteInterTightSemiBold => TextStyle(
+    fontFamily: interTight,
+    fontSize: 28.sp,
+    fontWeight: FontWeightHelper.semiBold,
+    color: ColorsManager.textPrimary,
+    height: 1.0,
+    letterSpacing: -0.7,
+  );
 }

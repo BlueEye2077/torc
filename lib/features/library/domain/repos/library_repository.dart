@@ -12,5 +12,6 @@ abstract class LibraryRepository {
     required String sourceImagePath,
   });
   Future<Result<void>> deleteScan(ScanHistoryEntity scan);
+  Future<Result<void>> clearAllScans();
   Future<Result<AnalysisResultEntity>> getScanDetails(ScanHistoryEntity scan);
 }

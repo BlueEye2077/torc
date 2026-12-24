@@ -3,6 +3,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/helpers/shared_preference_helper.dart';
 import '../../../../core/helpers/url_launcher_helper.dart';
 import '../../../../core/widgets/scan_result_view.dart';
 import '../../../../core/widgets/torc_error_dialog.dart';
@@ -89,14 +90,16 @@ class _CameraScanTabState extends State<CameraScanTab> {
     if (state is ScanError) {
       _showErrorDialog(state.message, resetOnDismiss: true);
     } else if (state is ScanSuccess) {
-      final result = state.result;
-      context.read<LibraryCubit>().saveScan(
-        partName: result.partName,
-        displayName: result.displayName,
-        system: result.system,
-        confidence: result.confidence,
-        sourceImagePath: result.imagePath,
-      );
+      if (SharedPreferenceHelper.getAutoSaveScans()) {
+        final result = state.result;
+        context.read<LibraryCubit>().saveScan(
+          partName: result.partName,
+          displayName: result.displayName,
+          system: result.system,
+          confidence: result.confidence,
+          sourceImagePath: result.imagePath,
+        );
+      }
     }
   }
 

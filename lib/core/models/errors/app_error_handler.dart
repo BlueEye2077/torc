@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -12,6 +13,13 @@ class AppErrorHandler {
   AppErrorHandler._();
 
   static AppErrorModel handle(Object error, [StackTrace? stackTrace]) {
+    if (error is ParallelWaitError) {
+      final AsyncError? firstError = _extractFirstParallelError(error);
+      if (firstError != null) {
+        return handle(firstError.error, firstError.stackTrace);
+      }
+    }
+
     if (kDebugMode) {
       debugPrint('Torc Error: $error');
       if (stackTrace != null) debugPrintStack(stackTrace: stackTrace);
@@ -48,6 +56,21 @@ class AppErrorHandler {
       StorageException() => const AppErrorModel(
         AppStrings.errorImageSaveFailed,
       ),
+      StorageAccessException() => const AppErrorModel(
+        AppStrings.errorStorageAccessFailed,
+      ),
+      PreferenceSaveException() => const AppErrorModel(
+        AppStrings.errorSavePreference,
+      ),
+    };
+  }
+
+  static AsyncError? _extractFirstParallelError(ParallelWaitError error) {
+    return switch (error.errors) {
+      (final AsyncError? e1, final AsyncError? e2) => e1 ?? e2,
+      (final AsyncError? e1, final AsyncError? e2, final AsyncError? e3) =>
+        e1 ?? e2 ?? e3,
+      _ => null,
     };
   }
 
