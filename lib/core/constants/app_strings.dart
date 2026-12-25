@@ -60,6 +60,18 @@ class AppStrings {
   static const String rightArrow = '→';
   static const String newScan = 'NEW SCAN';
 
+  // Home / Scan Low Confidence
+  static const String statusLowConfidence = 'LOW CONFIDENCE';
+  static const String lowConfidenceTitle = 'Uncertain Match';
+  static const String lowConfidenceSubtitle =
+      'Confidence is too low for an automatic match. Try cropping closer or improving lighting, or pick a likely match below.';
+  static const String topCandidates = 'TOP CANDIDATES';
+  static const String scanAgain = 'SCAN AGAIN';
+  static const String backToCandidates = 'BACK TO CANDIDATES';
+  static const String saveToLibrary = 'SAVE TO LIBRARY';
+  static const String savingToLibrary = 'SAVING...';
+  static const String savedToLibrary = 'SAVED TO LIBRARY';
+
   // Bottom Navigation
   static const String navCamera = 'CAMERA';
   static const String navLibrary = 'LIBRARY';
