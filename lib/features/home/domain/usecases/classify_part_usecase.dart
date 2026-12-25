@@ -7,7 +7,7 @@ class ClassifyPartUseCase {
 
   const ClassifyPartUseCase(this._scanRepository);
 
-  Future<Result<AnalysisResultEntity>> call(String imagePath) {
+  Future<Result<List<AnalysisResultEntity>>> call(String imagePath) {
     return _scanRepository.analyzeImage(imagePath);
   }
 }
