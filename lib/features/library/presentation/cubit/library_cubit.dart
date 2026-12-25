@@ -41,7 +41,7 @@ class LibraryCubit extends Cubit<LibraryState> {
     }
   }
 
-  Future<void> saveScan({
+  Future<({bool saved, String? errorMessage})> saveScan({
     required String partName,
     required String displayName,
     required String system,
@@ -56,18 +56,25 @@ class LibraryCubit extends Cubit<LibraryState> {
       confidence: confidence,
       sourceImagePath: sourceImagePath,
     );
-    if (isClosed || clearGen != _clearGeneration) return;
+    if (isClosed || clearGen != _clearGeneration) {
+      return (saved: false, errorMessage: null);
+    }
     switch (result) {
       case Success(:final data):
         if (state case LibraryLoaded(:final scanHistoryList)) {
-          if (scanHistoryList.any((item) => item.id == data.id)) return;
-          emit(LibraryLoaded(List.unmodifiable([data, ...scanHistoryList])));
+          if (!scanHistoryList.any((item) => item.id == data.id)) {
+            emit(LibraryLoaded(List.unmodifiable([data, ...scanHistoryList])));
+          }
         } else {
           await loadScanHistory();
+          if (isClosed || clearGen != _clearGeneration) {
+            return (saved: false, errorMessage: null);
+          }
         }
-      case Failure():
-        // Background auto-save is non-fatal; preserve current Library state.
-        break;
+        return (saved: true, errorMessage: null);
+      case Failure(:final error):
+        // Preserve current Library state; callers decide whether to surface errors.
+        return (saved: false, errorMessage: error.message);
     }
   }
 
