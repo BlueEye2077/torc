@@ -1,0 +1,602 @@
+{
+  "AIR COMPRESSOR": {
+    "displayName": "A/C Compressor",
+    "system": "HVAC & CLIMATE",
+    "catalogCode": "TRC-HVC-001",
+    "searchQuery": "automotive AC compressor",
+    "specs": [
+      { "label": "DRIVE", "value": "Serpentine Belt" },
+      { "label": "REFRIGERANT", "value": "R-134a / R-1234yf" },
+      { "label": "CLUTCH", "value": "Electromagnetic" },
+      { "label": "SERVICE LIFE", "value": "80k – 120k mi" }
+    ]
+  },
+  "ALTERNATOR": {
+    "displayName": "Alternator",
+    "system": "ELECTRICAL & CHARGING",
+    "catalogCode": "TRC-ELC-002",
+    "searchQuery": "automotive alternator",
+    "specs": [
+      { "label": "OUTPUT", "value": "13.8 – 14.4 V" },
+      { "label": "DRIVE", "value": "Serpentine Belt" },
+      { "label": "REGULATOR", "value": "Internal IC" },
+      { "label": "SERVICE LIFE", "value": "80k – 150k mi" }
+    ]
+  },
+  "BATTERY": {
+    "displayName": "Battery",
+    "system": "ELECTRICAL & CHARGING",
+    "catalogCode": "TRC-ELC-003",
+    "searchQuery": "automotive 12V car battery",
+    "specs": [
+      { "label": "NOMINAL", "value": "12.6 V DC" },
+      { "label": "CHEMISTRY", "value": "Lead-Acid / AGM" },
+      { "label": "ROLE", "value": "Cranking & Reserve" },
+      { "label": "SERVICE LIFE", "value": "3 – 5 Years" }
+    ]
+  },
+  "BRAKE CALIPER": {
+    "displayName": "Brake Caliper",
+    "system": "BRAKING SYSTEM",
+    "catalogCode": "TRC-BRK-004",
+    "searchQuery": "automotive disc brake caliper assembly",
+    "specs": [
+      { "label": "ACTUATION", "value": "Hydraulic Piston" },
+      { "label": "DESIGN", "value": "Floating / Fixed" },
+      { "label": "MOUNT", "value": "Radial / Axial" },
+      { "label": "FITMENT", "value": "Front / Rear Axle" }
+    ]
+  },
+  "BRAKE PAD": {
+    "displayName": "Brake Pad",
+    "system": "BRAKING SYSTEM",
+    "catalogCode": "TRC-BRK-005",
+    "searchQuery": "automotive disc brake pads",
+    "specs": [
+      { "label": "COMPOUND", "value": "Ceramic / Semi-Met" },
+      { "label": "FUNCTION", "value": "Friction Clamping" },
+      { "label": "FITMENT", "value": "Front / Rear Caliper" },
+      { "label": "INTERVAL", "value": "30k – 70k mi" }
+    ]
+  },
+  "BRAKE ROTOR": {
+    "displayName": "Brake Rotor",
+    "system": "BRAKING SYSTEM",
+    "catalogCode": "TRC-BRK-006",
+    "searchQuery": "automotive disc brake rotor",
+    "specs": [
+      { "label": "MATERIAL", "value": "Cast Iron / Carbon" },
+      { "label": "COOLING", "value": "Vented / Solid" },
+      { "label": "MOUNT", "value": "Wheel Hub" },
+      { "label": "INTERVAL", "value": "50k – 70k mi" }
+    ]
+  },
+  "CAMSHAFT": {
+    "displayName": "Camshaft",
+    "system": "ENGINE VALVETRAIN",
+    "catalogCode": "TRC-ENG-007",
+    "searchQuery": "automotive engine camshaft",
+    "specs": [
+      { "label": "MATERIAL", "value": "Chilled Cast Iron" },
+      { "label": "DRIVE", "value": "Timing Chain / Belt" },
+      { "label": "LAYOUT", "value": "SOHC / DOHC / OHV" },
+      { "label": "FUNCTION", "value": "Valve Timing" }
+    ]
+  },
+  "CARBERATOR": {
+    "displayName": "Carburetor",
+    "system": "FUEL & AIR SYSTEM",
+    "catalogCode": "TRC-FUL-008",
+    "searchQuery": "automotive engine carburetor assembly",
+    "specs": [
+      { "label": "METERING", "value": "Venturi Vacuum" },
+      { "label": "CHOKE", "value": "Electric / Manual" },
+      { "label": "MOUNT", "value": "Intake Manifold" },
+      { "label": "BARRELS", "value": "1 / 2 / 4 Barrel" }
+    ]
+  },
+  "CLUTCH PLATE": {
+    "displayName": "Clutch Plate",
+    "system": "DRIVETRAIN",
+    "catalogCode": "TRC-DRV-009",
+    "searchQuery": "automotive manual transmission clutch plate",
+    "specs": [
+      { "label": "LINING", "value": "Organic / Kevlar" },
+      { "label": "HUB", "value": "Sprung Splined" },
+      { "label": "LOCATION", "value": "Flywheel Housing" },
+      { "label": "SERVICE LIFE", "value": "60k – 100k mi" }
+    ]
+  },
+  "COIL SPRING": {
+    "displayName": "Coil Spring",
+    "system": "SUSPENSION & STEERING",
+    "catalogCode": "TRC-SUS-010",
+    "searchQuery": "automotive suspension coil spring",
+    "specs": [
+      { "label": "MATERIAL", "value": "Tempered Spring Steel" },
+      { "label": "RATE", "value": "Linear / Progressive" },
+      { "label": "FITMENT", "value": "Strut / Axle Perch" },
+      { "label": "SERVICE LIFE", "value": "80k – 120k mi" }
+    ]
+  },
+  "CRANKSHAFT": {
+    "displayName": "Crankshaft",
+    "system": "ENGINE INTERNAL",
+    "catalogCode": "TRC-ENG-011",
+    "searchQuery": "automotive engine crankshaft",
+    "specs": [
+      { "label": "MATERIAL", "value": "Forged / Nodular Iron" },
+      { "label": "BEARINGS", "value": "Main & Rod Journals" },
+      { "label": "LOCATION", "value": "Lower Engine Block" },
+      { "label": "FUNCTION", "value": "Linear to Rotary" }
+    ]
+  },
+  "CYLINDER HEAD": {
+    "displayName": "Cylinder Head",
+    "system": "ENGINE INTERNAL",
+    "catalogCode": "TRC-ENG-012",
+    "searchQuery": "automotive engine cylinder head",
+    "specs": [
+      { "label": "MATERIAL", "value": "Cast Aluminum / Iron" },
+      { "label": "SEALING", "value": "MLS Head Gasket" },
+      { "label": "HOUSES", "value": "Valves & Ports" },
+      { "label": "COOLING", "value": "Water Jacketed" }
+    ]
+  },
+  "DISTRIBUTOR": {
+    "displayName": "Distributor",
+    "system": "IGNITION SYSTEM",
+    "catalogCode": "TRC-IGN-013",
+    "searchQuery": "automotive ignition distributor assembly",
+    "specs": [
+      { "label": "DRIVE", "value": "Camshaft Gear" },
+      { "label": "TRIGGER", "value": "Hall Effect / Points" },
+      { "label": "OUTPUT", "value": "High-Voltage Firing" },
+      { "label": "CAP", "value": "Multi-Terminal Rotor" }
+    ]
+  },
+  "ENGINE BLOCK": {
+    "displayName": "Engine Block",
+    "system": "ENGINE INTERNAL",
+    "catalogCode": "TRC-ENG-014",
+    "searchQuery": "automotive engine block",
+    "specs": [
+      { "label": "MATERIAL", "value": "Cast Iron / Aluminum" },
+      { "label": "LAYOUT", "value": "Inline / V / Boxer" },
+      { "label": "COOLING", "value": "Open / Closed Deck" },
+      { "label": "HOUSES", "value": "Cylinders & Crank" }
+    ]
+  },
+  "ENGINE VALVE": {
+    "displayName": "Engine Valve",
+    "system": "ENGINE VALVETRAIN",
+    "catalogCode": "TRC-ENG-015",
+    "searchQuery": "automotive engine valve",
+    "specs": [
+      { "label": "TYPE", "value": "Intake / Exhaust" },
+      { "label": "ALLOY", "value": "Stainless / Inconel" },
+      { "label": "RETURN", "value": "Helical Valve Spring" },
+      { "label": "LOCATION", "value": "Cylinder Head Seat" }
+    ]
+  },
+  "FUEL INJECTOR": {
+    "displayName": "Fuel Injector",
+    "system": "FUEL & AIR SYSTEM",
+    "catalogCode": "TRC-FUL-016",
+    "searchQuery": "automotive electronic fuel injector",
+    "specs": [
+      { "label": "ACTUATION", "value": "Solenoid / Piezo" },
+      { "label": "DELIVERY", "value": "Port / Direct (GDI)" },
+      { "label": "PATTERN", "value": "Multi-Hole Atomized" },
+      { "label": "SERVICE LIFE", "value": "80k – 100k mi" }
+    ]
+  },
+  "FUSE BOX": {
+    "displayName": "Fuse Box",
+    "system": "ELECTRICAL & CHARGING",
+    "catalogCode": "TRC-ELC-017",
+    "searchQuery": "automotive car fuse box",
+    "specs": [
+      { "label": "FUSE TYPE", "value": "Blade / Mini / Maxi" },
+      { "label": "CONTAINS", "value": "Fuses & Relays" },
+      { "label": "LOCATION", "value": "Engine Bay / Cabin" },
+      { "label": "FUNCTION", "value": "Overcurrent Guard" }
+    ]
+  },
+  "GAS CAP": {
+    "displayName": "Fuel Filler Cap",
+    "system": "FUEL & EVAP SYSTEM",
+    "catalogCode": "TRC-FUL-018",
+    "searchQuery": "automotive fuel filler gas cap",
+    "specs": [
+      { "label": "SEAL", "value": "Viton O-Ring Gasket" },
+      { "label": "VALVE", "value": "Pressure / Vacuum" },
+      { "label": "SYSTEM", "value": "EVAP Vapor Control" },
+      { "label": "MOUNT", "value": "Threaded Filler Neck" }
+    ]
+  },
+  "HEADLIGHTS": {
+    "displayName": "Headlight Assembly",
+    "system": "EXTERIOR & LIGHTING",
+    "catalogCode": "TRC-EXT-019",
+    "searchQuery": "automotive headlight assembly",
+    "specs": [
+      { "label": "LIGHT SOURCE", "value": "LED / HID / Halogen" },
+      { "label": "OPTICS", "value": "Projector / Reflector" },
+      { "label": "LENS", "value": "UV Polycarbonate" },
+      { "label": "FITMENT", "value": "Front Left / Right" }
+    ]
+  },
+  "IDLER ARM": {
+    "displayName": "Idler Arm",
+    "system": "SUSPENSION & STEERING",
+    "catalogCode": "TRC-SUS-020",
+    "searchQuery": "automotive steering linkage idler arm",
+    "specs": [
+      { "label": "MATERIAL", "value": "Forged Alloy Steel" },
+      { "label": "MOUNT", "value": "Frame Rail Pivot" },
+      { "label": "SUPPORTS", "value": "Center Steering Link" },
+      { "label": "SERVICE LIFE", "value": "70k – 100k mi" }
+    ]
+  },
+  "IGNITION COIL": {
+    "displayName": "Ignition Coil",
+    "system": "IGNITION SYSTEM",
+    "catalogCode": "TRC-IGN-021",
+    "searchQuery": "automotive ignition coil",
+    "specs": [
+      { "label": "INPUT", "value": "12 V Primary" },
+      { "label": "OUTPUT", "value": "25k – 45k Volts" },
+      { "label": "STYLE", "value": "Coil-on-Plug / Pack" },
+      { "label": "SERVICE LIFE", "value": "80k – 100k mi" }
+    ]
+  },
+  "INSTRUMENT CLUSTER": {
+    "displayName": "Instrument Cluster",
+    "system": "INTERIOR & CABIN",
+    "catalogCode": "TRC-INT-022",
+    "searchQuery": "automotive instrument cluster",
+    "specs": [
+      { "label": "DISPLAY", "value": "Analog / TFT Digital" },
+      { "label": "INTERFACE", "value": "CAN-Bus Network" },
+      { "label": "READOUTS", "value": "RPM · Speed · Temp" },
+      { "label": "LOCATION", "value": "Driver Dash Binnacle" }
+    ]
+  },
+  "LEAF SPRING": {
+    "displayName": "Leaf Spring",
+    "system": "SUSPENSION & STEERING",
+    "catalogCode": "TRC-SUS-023",
+    "searchQuery": "automotive suspension leaf spring",
+    "specs": [
+      { "label": "MATERIAL", "value": "Multi-Leaf Spring Steel" },
+      { "label": "MOUNT", "value": "Shackle & Hanger" },
+      { "label": "FITMENT", "value": "Solid Rear Axle" },
+      { "label": "DUTY", "value": "Load-Bearing" }
+    ]
+  },
+  "LOWER CONTROL ARM": {
+    "displayName": "Lower Control Arm",
+    "system": "SUSPENSION & STEERING",
+    "catalogCode": "TRC-SUS-024",
+    "searchQuery": "automotive suspension lower control arm",
+    "specs": [
+      { "label": "MATERIAL", "value": "Stamped Steel / Alum" },
+      { "label": "JOINTS", "value": "Bushings & Ball Joint" },
+      { "label": "LINKS", "value": "Subframe to Knuckle" },
+      { "label": "SERVICE LIFE", "value": "80k – 100k mi" }
+    ]
+  },
+  "MUFFLER": {
+    "displayName": "Exhaust Muffler",
+    "system": "EXHAUST & EMISSIONS",
+    "catalogCode": "TRC-EXH-025",
+    "searchQuery": "automotive exhaust muffler",
+    "specs": [
+      { "label": "MATERIAL", "value": "Aluminized / Stainless" },
+      { "label": "BAFFLING", "value": "Chambered / Absorptive" },
+      { "label": "LOCATION", "value": "Rear Underbody" },
+      { "label": "FUNCTION", "value": "Acoustic Damping" }
+    ]
+  },
+  "OIL FILTER": {
+    "displayName": "Oil Filter",
+    "system": "LUBRICATION SYSTEM",
+    "catalogCode": "TRC-LUB-026",
+    "searchQuery": "automotive engine oil filter",
+    "specs": [
+      { "label": "STYLE", "value": "Spin-On / Cartridge" },
+      { "label": "MEDIA", "value": "Cellulose / Synthetic" },
+      { "label": "VALVES", "value": "Bypass & Anti-Drain" },
+      { "label": "INTERVAL", "value": "5k – 10k mi" }
+    ]
+  },
+  "OIL PAN": {
+    "displayName": "Oil Pan",
+    "system": "LUBRICATION SYSTEM",
+    "catalogCode": "TRC-LUB-027",
+    "searchQuery": "automotive engine oil pan",
+    "specs": [
+      { "label": "MATERIAL", "value": "Stamped Steel / Alum" },
+      { "label": "SUMP TYPE", "value": "Wet Sump Reservoir" },
+      { "label": "MOUNT", "value": "Bottom Crankcase" },
+      { "label": "FEATURES", "value": "Baffles & Drain Plug" }
+    ]
+  },
+  "OIL PRESSURE SENSOR": {
+    "displayName": "Oil Pressure Sensor",
+    "system": "LUBRICATION SYSTEM",
+    "catalogCode": "TRC-LUB-028",
+    "searchQuery": "automotive engine oil pressure sensor",
+    "specs": [
+      { "label": "ELEMENT", "value": "Piezo / Diaphragm" },
+      { "label": "SIGNAL", "value": "Analog Voltage / Sw" },
+      { "label": "MOUNT", "value": "Main Oil Gallery" },
+      { "label": "THREAD", "value": "NPT / Metric Taper" }
+    ]
+  },
+  "OVERFLOW TANK": {
+    "displayName": "Coolant Expansion Tank",
+    "system": "COOLING SYSTEM",
+    "catalogCode": "TRC-COL-029",
+    "searchQuery": "automotive coolant expansion tank",
+    "specs": [
+      { "label": "MATERIAL", "value": "Molded Polypropylene" },
+      { "label": "TYPE", "value": "Pressurized / Vented" },
+      { "label": "CAP RATING", "value": "15 – 21 PSI" },
+      { "label": "FLUID", "value": "50/50 Antifreeze" }
+    ]
+  },
+  "OXYGEN SENSOR": {
+    "displayName": "Oxygen (O2) Sensor",
+    "system": "EXHAUST & EMISSIONS",
+    "catalogCode": "TRC-EXH-030",
+    "searchQuery": "automotive oxygen O2 sensor",
+    "specs": [
+      { "label": "SENSOR TYPE", "value": "Wideband / Zirconia" },
+      { "label": "HEATER", "value": "Internal 12V Heated" },
+      { "label": "POSITION", "value": "Pre / Post-Catalyst" },
+      { "label": "SERVICE LIFE", "value": "60k – 100k mi" }
+    ]
+  },
+  "PISTON": {
+    "displayName": "Engine Piston",
+    "system": "ENGINE INTERNAL",
+    "catalogCode": "TRC-ENG-031",
+    "searchQuery": "automotive engine piston",
+    "specs": [
+      { "label": "ALLOY", "value": "Hypereutectic / Forged" },
+      { "label": "RINGS", "value": "2 Compression · 1 Oil" },
+      { "label": "JOINT", "value": "Floating Wrist Pin" },
+      { "label": "LOCATION", "value": "Cylinder Bore" }
+    ]
+  },
+  "PRESSURE PLATE": {
+    "displayName": "Clutch Pressure Plate",
+    "system": "DRIVETRAIN",
+    "catalogCode": "TRC-DRV-032",
+    "searchQuery": "automotive clutch pressure plate",
+    "specs": [
+      { "label": "SPRING TYPE", "value": "Diaphragm / Coil" },
+      { "label": "FRICTION FACE", "value": "Machined Cast Iron" },
+      { "label": "MOUNT", "value": "Bolted to Flywheel" },
+      { "label": "FUNCTION", "value": "Clamps Clutch Plate" }
+    ]
+  },
+  "RADIATOR": {
+    "displayName": "Engine Radiator",
+    "system": "COOLING SYSTEM",
+    "catalogCode": "TRC-COL-033",
+    "searchQuery": "automotive engine cooling radiator",
+    "specs": [
+      { "label": "CORE", "value": "Brazed Aluminum" },
+      { "label": "FLOW", "value": "Crossflow / Downflow" },
+      { "label": "TANKS", "value": "Crimped Nylon / Alum" },
+      { "label": "SERVICE LIFE", "value": "8 – 12 Years" }
+    ]
+  },
+  "RADIATOR FAN": {
+    "displayName": "Radiator Cooling Fan",
+    "system": "COOLING SYSTEM",
+    "catalogCode": "TRC-COL-034",
+    "searchQuery": "automotive radiator cooling fan",
+    "specs": [
+      { "label": "DRIVE", "value": "12V Brushless / Clutch" },
+      { "label": "CONTROL", "value": "ECU Relay / PWM" },
+      { "label": "MOUNT", "value": "Radiator Shroud" },
+      { "label": "FUNCTION", "value": "Low-Speed Airflow" }
+    ]
+  },
+  "RADIATOR HOSE": {
+    "displayName": "Radiator Coolant Hose",
+    "system": "COOLING SYSTEM",
+    "catalogCode": "TRC-COL-035",
+    "searchQuery": "automotive radiator coolant hose",
+    "specs": [
+      { "label": "RUBBER", "value": "Reinforced EPDM" },
+      { "label": "TEMP RANGE", "value": "-40 °C to +125 °C" },
+      { "label": "POSITION", "value": "Upper / Lower Loop" },
+      { "label": "INTERVAL", "value": "60k – 90k mi" }
+    ]
+  },
+  "RADIO": {
+    "displayName": "Head Unit / Radio",
+    "system": "INTERIOR & CABIN",
+    "catalogCode": "TRC-INT-036",
+    "searchQuery": "automotive car stereo head unit",
+    "specs": [
+      { "label": "FORM FACTOR", "value": "Single / Double DIN" },
+      { "label": "POWER", "value": "12V Switched & Batt" },
+      { "label": "INTERFACE", "value": "ISO Harness / CAN" },
+      { "label": "LOCATION", "value": "Center Console" }
+    ]
+  },
+  "RIM": {
+    "displayName": "Wheel Rim",
+    "system": "WHEELS & CHASSIS",
+    "catalogCode": "TRC-WHL-037",
+    "searchQuery": "automotive car wheel rim",
+    "specs": [
+      { "label": "CONSTRUCTION", "value": "Cast / Forged Alloy" },
+      { "label": "SIZING", "value": "Diameter · Width · ET" },
+      { "label": "MOUNT", "value": "4 / 5 / 6 Lug Hub" },
+      { "label": "SEAT", "value": "Tubeless Bead Flange" }
+    ]
+  },
+  "SHIFT KNOB": {
+    "displayName": "Gear Shift Knob",
+    "system": "INTERIOR & CABIN",
+    "catalogCode": "TRC-INT-038",
+    "searchQuery": "automotive gear shift knob",
+    "specs": [
+      { "label": "MOUNT", "value": "Threaded / Detent" },
+      { "label": "TRANSMISSION", "value": "Manual / Automatic" },
+      { "label": "MATERIAL", "value": "Leather / Alum / Resin" },
+      { "label": "LOCATION", "value": "Shifter Lever" }
+    ]
+  },
+  "SIDE MIRROR": {
+    "displayName": "Side View Mirror",
+    "system": "EXTERIOR & LIGHTING",
+    "catalogCode": "TRC-EXT-039",
+    "searchQuery": "automotive side view mirror",
+    "specs": [
+      { "label": "ADJUSTMENT", "value": "12V Power / Manual" },
+      { "label": "FEATURES", "value": "Heated · Turn · BSM" },
+      { "label": "GLASS", "value": "Flat Driver / Convex" },
+      { "label": "MOUNT", "value": "A-Pillar Door Sail" }
+    ]
+  },
+  "SPARK PLUG": {
+    "displayName": "Spark Plug",
+    "system": "IGNITION SYSTEM",
+    "catalogCode": "TRC-IGN-040",
+    "searchQuery": "automotive engine spark plug",
+    "specs": [
+      { "label": "ELECTRODE", "value": "Iridium / Platinum" },
+      { "label": "TYPICAL GAP", "value": "0.7 – 1.1 mm" },
+      { "label": "INSULATOR", "value": "Alumina Ceramic" },
+      { "label": "INTERVAL", "value": "30k – 100k mi" }
+    ]
+  },
+  "SPOILER": {
+    "displayName": "Rear Spoiler",
+    "system": "EXTERIOR & AERO",
+    "catalogCode": "TRC-EXT-041",
+    "searchQuery": "automotive rear car spoiler",
+    "specs": [
+      { "label": "MATERIAL", "value": "ABS / Carbon / FRP" },
+      { "label": "STYLE", "value": "Lip / Pedestal / Wing" },
+      { "label": "MOUNT", "value": "Decklid / Roof Hatch" },
+      { "label": "FUNCTION", "value": "Wake & Drag Control" }
+    ]
+  },
+  "STARTER": {
+    "displayName": "Starter Motor",
+    "system": "ELECTRICAL & CHARGING",
+    "catalogCode": "TRC-ELC-042",
+    "searchQuery": "automotive starter motor",
+    "specs": [
+      { "label": "POWER", "value": "1.0 – 2.2 kW (12V)" },
+      { "label": "ENGAGEMENT", "value": "Solenoid & Pinion" },
+      { "label": "MOUNT", "value": "Bellhousing Flange" },
+      { "label": "SERVICE LIFE", "value": "80k – 150k mi" }
+    ]
+  },
+  "TAILLIGHTS": {
+    "displayName": "Taillight Assembly",
+    "system": "EXTERIOR & LIGHTING",
+    "catalogCode": "TRC-EXT-043",
+    "searchQuery": "automotive taillight assembly",
+    "specs": [
+      { "label": "LIGHT SOURCE", "value": "LED / Incandescent" },
+      { "label": "CIRCUITS", "value": "Tail · Stop · Turn" },
+      { "label": "LENS", "value": "Acrylic / Polycarb" },
+      { "label": "FITMENT", "value": "Rear Quarter / Lid" }
+    ]
+  },
+  "THERMOSTAT": {
+    "displayName": "Coolant Thermostat",
+    "system": "COOLING SYSTEM",
+    "catalogCode": "TRC-COL-044",
+    "searchQuery": "automotive engine coolant thermostat",
+    "specs": [
+      { "label": "ACTUATOR", "value": "Wax Pellet / MAP" },
+      { "label": "OPENING TEMP", "value": "82 – 95 °C" },
+      { "label": "LOCATION", "value": "Coolant Outlet" },
+      { "label": "INTERVAL", "value": "60k – 100k mi" }
+    ]
+  },
+  "TORQUE CONVERTER": {
+    "displayName": "Torque Converter",
+    "system": "DRIVETRAIN",
+    "catalogCode": "TRC-DRV-045",
+    "searchQuery": "automotive automatic transmission torque converter",
+    "specs": [
+      { "label": "COUPLING", "value": "Hydrodynamic Fluid" },
+      { "label": "STAGES", "value": "Impeller · Turbine" },
+      { "label": "LOCKUP", "value": "TCC Friction Clutch" },
+      { "label": "MOUNT", "value": "Engine Flexplate" }
+    ]
+  },
+  "TRANSMISSION": {
+    "displayName": "Transmission Gearbox",
+    "system": "DRIVETRAIN",
+    "catalogCode": "TRC-DRV-046",
+    "searchQuery": "automotive transmission gearbox",
+    "specs": [
+      { "label": "ARCHITECTURE", "value": "Auto / Manual / CVT" },
+      { "label": "CASING", "value": "Die-Cast Aluminum" },
+      { "label": "LUBRICATION", "value": "ATF / Gear Oil" },
+      { "label": "INTERVAL", "value": "30k – 60k mi Fluid" }
+    ]
+  },
+  "VACUUM BRAKE BOOSTER": {
+    "displayName": "Vacuum Brake Booster",
+    "system": "BRAKING SYSTEM",
+    "catalogCode": "TRC-BRK-047",
+    "searchQuery": "automotive vacuum brake booster",
+    "specs": [
+      { "label": "SOURCE", "value": "Manifold / Vac Pump" },
+      { "label": "DESIGN", "value": "Single / Dual Diaphragm" },
+      { "label": "MOUNT", "value": "Firewall Behind MC" },
+      { "label": "FUNCTION", "value": "Pedal Force Assist" }
+    ]
+  },
+  "VALVE LIFTER": {
+    "displayName": "Valve Lifter (Tappet)",
+    "system": "ENGINE VALVETRAIN",
+    "catalogCode": "TRC-ENG-048",
+    "searchQuery": "automotive engine valve lifter tappet",
+    "specs": [
+      { "label": "TYPE", "value": "Hydraulic / Solid" },
+      { "label": "FOLLOWER", "value": "Roller / Flat Tappet" },
+      { "label": "LASH", "value": "Zero (Hyd) / Manual" },
+      { "label": "LOCATION", "value": "Cam Lobe Interface" }
+    ]
+  },
+  "WATER PUMP": {
+    "displayName": "Engine Water Pump",
+    "system": "COOLING SYSTEM",
+    "catalogCode": "TRC-COL-049",
+    "searchQuery": "automotive engine water pump",
+    "specs": [
+      { "label": "PUMP TYPE", "value": "Centrifugal Impeller" },
+      { "label": "DRIVE", "value": "Belt / Timing / 12V" },
+      { "label": "SEAL", "value": "Mechanical Ceramic" },
+      { "label": "SERVICE LIFE", "value": "60k – 100k mi" }
+    ]
+  },
+  "WINDOW REGULATOR": {
+    "displayName": "Window Regulator",
+    "system": "INTERIOR & CABIN",
+    "catalogCode": "TRC-INT-050",
+    "searchQuery": "automotive power window regulator",
+    "specs": [
+      { "label": "MECHANISM", "value": "Cable / Scissor" },
+      { "label": "DRIVE", "value": "12V Worm-Gear Motor" },
+      { "label": "LOCATION", "value": "Inner Door Cavity" },
+      { "label": "FITMENT", "value": "Front / Rear Door" }
+    ]
+  }
+}
