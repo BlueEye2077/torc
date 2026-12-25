@@ -50,3 +50,4 @@ app.*.map.json
 
 GEMINI.md
 /.agents/
+devtools_options.yaml
