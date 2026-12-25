@@ -231,4 +231,19 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ---
 
-Built by **Ahmed Badawy** · [Portfolio](https://ahmedbadawy.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ahmedbadawyx77/)
+<div align="center">
+  <p><strong>Built by Ahmed Badawy</strong></p>
+  <p>
+    <a href="https://ahmedbadawy.vercel.app" target="_blank" rel="noopener noreferrer">
+      <img src="https://img.shields.io/badge/Portfolio-ahmedbadawy.vercel.app-D97B3F?style=for-the-badge&labelColor=0E0D0C&logo=vercel&logoColor=D97B3F" alt="Portfolio" height="30" />
+    </a>
+    &nbsp;
+    <a href="https://www.linkedin.com/in/ahmedbadawyx77/" target="_blank" rel="noopener noreferrer">
+      <img src="https://img.shields.io/badge/LinkedIn-Ahmed_Badawy-0A66C2?style=for-the-badge&labelColor=0E0D0C" alt="LinkedIn" height="30" />
+    </a>
+    &nbsp;
+    <a href="https://github.com/BlueEye2077" target="_blank" rel="noopener noreferrer">
+      <img src="https://img.shields.io/badge/GitHub-BlueEye2077-2A2724?style=for-the-badge&labelColor=0E0D0C&logo=github&logoColor=F2EDE7" alt="GitHub" height="30" />
+    </a>
+  </p>
+</div>
