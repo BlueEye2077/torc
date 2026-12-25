@@ -11,6 +11,11 @@ import '../../../../core/models/errors/app_exception.dart';
 import '../models/analysis_result_model.dart';
 
 class TFLiteDataSource {
+  static const int _maxCandidates = 3;
+  static const double _minCandidateConfidence = 0.01;
+  // This value is equal to 0.00001 to guard against floating point precision issues when checking if the probability is between 0 and 1.
+  static const double _probabilityEpsilon = 1e-5;
+
   Interpreter? _interpreter;
   late List<String> _labels;
 
@@ -106,8 +111,8 @@ class TFLiteDataSource {
     return inputBuffer;
   }
 
-  /// Analyze the image and return a list of predictions.
-  Future<AnalysisResultModel> analyzeImage(String imagePath) async {
+  /// Analyze the image and return the top predicted candidates ordered by confidence.
+  Future<List<AnalysisResultModel>> analyzeImage(String imagePath) async {
     await loadModel();
 
     // Sending the heavy work for the CPU to avoid blocking the UI thread
@@ -128,27 +133,46 @@ class TFLiteDataSource {
       Error.throwWithStackTrace(InferenceException(e), st);
     }
 
-    List<double> probabilities = output[0];
-    int bestIndex = 0;
-    double bestConfidence = probabilities[0];
-
-    for (int i = 1; i < probabilities.length; i++) {
-      if (probabilities[i] > bestConfidence) {
-        bestConfidence = probabilities[i];
-        bestIndex = i;
-      }
+    final List<double> probabilities = output[0];
+    if (probabilities.isEmpty ||
+        probabilities.any(
+          (p) =>
+              !p.isFinite ||
+              p < -_probabilityEpsilon ||
+              p > 1.0 + _probabilityEpsilon,
+        )) {
+      throw const InferenceException('Invalid inference output');
     }
 
-    if (!bestConfidence.isFinite) {
-      throw InferenceException('Invalid inference output: $bestConfidence');
+    // Instead of sorting the probabilities directly and loose track of the labels we sort the indices of the probabilities and then use them to get the labels and the probabilities
+    final List<int> rankedIndices =
+        // Create a list of indices from 0 to probabilities.length -1
+        List<int>.generate(probabilities.length, (i) => i)..sort((a, b) {
+          // Sort the indices acending by the probabilities using b.compareTo(a) 
+          final int cmp = probabilities[b].compareTo(probabilities[a]);
+          // if the result is positive switch between them otherwise keep the order as it is
+          return cmp != 0 ? cmp : a.compareTo(b);
+        });
+
+    final List<AnalysisResultModel> candidates = [];
+    for (
+      int i = 0;
+      i < rankedIndices.length && candidates.length < _maxCandidates;
+      i++
+    ) {
+      final int labelIndex = rankedIndices[i];
+      final double confidence = probabilities[labelIndex].clamp(0.0, 1.0);
+      if (i > 0 && confidence < _minCandidateConfidence) break;
+      candidates.add(
+        AnalysisResultModel(
+          partName: _labels[labelIndex],
+          confidence: confidence,
+          imagePath: imagePath,
+        ),
+      );
     }
 
-    String predictedLabel = _labels[bestIndex];
-    return AnalysisResultModel(
-      partName: predictedLabel,
-      confidence: bestConfidence,
-      imagePath: imagePath,
-    );
+    return List.unmodifiable(candidates);
   }
 
   void dispose() {

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../library/presentation/cubit/library_cubit.dart';
 import '../../../library/presentation/widgets/library_tab.dart';
 import '../../../system/presentation/widgets/system_tab.dart';
+import '../cubit/scan_cubit.dart';
 import '../widgets/camera_scan_tab.dart';
 import '../widgets/home_bottom_nav_bar.dart';
 
@@ -56,8 +57,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   enabled: currentIndex == 2,
                   child: SystemTab(
                     isActive: currentIndex == 2,
-                    onClearLibrary: () =>
-                        context.read<LibraryCubit>().clearAllScans(),
+                    onClearLibrary: () async {
+                      final String? error = await context
+                          .read<LibraryCubit>()
+                          .clearAllScans();
+                      if (error == null && context.mounted) {
+                        context.read<ScanCubit>().clearSavedCandidates();
+                      }
+                      return error;
+                    },
                   ),
                 ),
               ],

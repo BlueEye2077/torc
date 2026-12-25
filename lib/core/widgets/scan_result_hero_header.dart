@@ -11,11 +11,19 @@ import 'ready_status_badge.dart';
 class ScanResultHeroHeader extends StatelessWidget {
   final String imagePath;
   final Object? heroTag;
+  final String statusLabel;
+  final Color statusColor;
+  final TextStyle? statusTextStyle;
+  final double? height;
 
   const ScanResultHeroHeader({
     super.key,
     required this.imagePath,
     this.heroTag,
+    this.statusLabel = AppStrings.statusIdentified,
+    this.statusColor = ColorsManager.accentAmber,
+    this.statusTextStyle,
+    this.height,
   });
 
   static final List<Color> _gradientColors = [
@@ -40,7 +48,7 @@ class ScanResultHeroHeader extends StatelessWidget {
     );
 
     return SizedBox(
-      height: 315.h,
+      height: height ?? 315.h,
       width: double.infinity,
       child: Stack(
         fit: StackFit.expand,
@@ -68,8 +76,11 @@ class ScanResultHeroHeader extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.only(right: 20.w, top: 16.h),
                 child: ReadyStatusBadge(
-                  label: AppStrings.statusIdentified,
-                  textStyle: TextStyles.font10LightWhiteJetBrainsMonoTracking22,
+                  label: statusLabel,
+                  color: statusColor,
+                  textStyle:
+                      statusTextStyle ??
+                      TextStyles.font10LightWhiteJetBrainsMonoTracking22,
                 ),
               ),
             ),

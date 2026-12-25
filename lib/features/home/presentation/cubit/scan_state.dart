@@ -17,9 +17,28 @@ final class ScanAnalyzing extends ScanState {
   const ScanAnalyzing(this.imagePath);
 }
 
+final class ScanLowConfidence extends ScanState {
+  final String imagePath;
+  final List<AnalysisResultEntity> candidates;
+
+  const ScanLowConfidence({
+    required this.imagePath,
+    required this.candidates,
+  });
+}
+
 final class ScanSuccess extends ScanState {
   final AnalysisResultEntity result;
-  const ScanSuccess(this.result);
+  final bool canReturnToCandidates;
+  final bool shouldAutoSave;
+  final bool isSavedToLibrary;
+
+  const ScanSuccess(
+    this.result, {
+    this.canReturnToCandidates = false,
+    this.shouldAutoSave = true,
+    this.isSavedToLibrary = false,
+  });
 }
 
 final class ScanError extends ScanState {
