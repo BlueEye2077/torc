@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:sqflite/sqflite.dart';
 
 import '../../constants/app_strings.dart';
 import 'app_exception.dart';
@@ -27,13 +25,7 @@ class AppErrorHandler {
 
     return switch (error) {
       AppException() => _handleAppException(error),
-      DatabaseException() => const AppErrorModel(
-        AppStrings.errorDatabaseFailed,
-      ),
       PlatformException() => _handlePlatformException(error),
-      FileSystemException() => const AppErrorModel(
-        AppStrings.errorImageReadFailed,
-      ),
       FormatException() => const AppErrorModel(AppStrings.errorInvalidData),
       _ => const AppErrorModel(AppStrings.errorUnexpected),
     };

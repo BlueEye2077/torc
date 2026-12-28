@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +5,7 @@ import '../constants/app_strings.dart';
 import '../theming/colors_manager.dart';
 import '../theming/text_styles.dart';
 import 'ready_status_badge.dart';
+import 'torc_scan_image.dart';
 
 class ScanResultHeroHeader extends StatelessWidget {
   final String imagePath;
@@ -39,8 +38,8 @@ class ScanResultHeroHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget imageLayer = ColoredBox(
       color: ColorsManager.surface,
-      child: Image.file(
-        File(imagePath),
+      child: TorcScanImage(
+        imagePath: imagePath,
         fit: BoxFit.cover,
         gaplessPlayback: true,
         errorBuilder: (_, _, _) => const SizedBox.shrink(),

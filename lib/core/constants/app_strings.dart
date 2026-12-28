@@ -45,8 +45,18 @@ class AppStrings {
   static const String capture = 'CAPTURE';
   static const String uploadArrow = '↑';
   static const String chooseFromLibrary = 'CHOOSE FROM LIBRARY';
-  static const String homeVersionLabel = 'V1.0 · ON-DEVICE';
+  static const String homeVersionLabel = 'V1.0 · ON-DEVICE WASM';
+  static const String trySampleParts = 'OR TRY A SAMPLE';
+  static const String sampleLabelSparkPlug = 'PLUG';
+  static const String sampleLabelBattery = 'BATTERY';
+  static const String sampleLabelCaliper = 'CALIPER';
+  static const String sampleLabelAlternator = 'ALTERNATOR';
+  static const String sampleLabelCoffeeCup = 'COFFEE';
+  static String trySampleLabel(String label) => 'Try sample $label';
   static const String cropPartTitle = 'FRAME THE PART';
+  static const String cropApply = 'APPLY';
+  static const String cropRotateLeft = 'ROTATE LEFT';
+  static const String cropRotateRight = 'ROTATE RIGHT';
   static const String statusAnalyzing = 'ANALYZING';
   static const String identifyingPart = 'IDENTIFYING PART';
   static const String analyzingSubtitle = 'ON-DEVICE · NEURAL ENGINE';
@@ -102,7 +112,7 @@ class AppStrings {
   static const String systemSectionPreferences = '03 · PREFERENCES';
   static const String systemSectionAbout = '04 · ABOUT';
   static const String systemRuntimeLabel = 'RUNTIME';
-  static const String systemRuntimeValue = 'TFLite · On-Device';
+  static const String systemRuntimeValue = 'LiteRT.js · WASM';
   static const String systemInputTensorLabel = 'INPUT TENSOR';
   static const String systemInputTensorValue = '224 × 224 · Float32';
   static const String systemCatalogLabel = 'CATALOG';
@@ -156,8 +166,6 @@ class AppStrings {
       'The selected image is corrupted or unsupported.';
   static const String errorImagePickFailed =
       'Unable to select image. Please try again.';
-  static const String errorImageReadFailed =
-      'Could not read the selected image file.';
   static const String errorImageDecodeFailed =
       'Failed to decode the image. Please choose another photo.';
   static const String errorModelLoadFailed =
@@ -172,8 +180,6 @@ class AppStrings {
       'Something went wrong. Please try again.';
   static const String errorLaunchBrowser =
       'Could not open web browser. Please try again.';
-  static const String errorDatabaseFailed =
-      'Could not access local scan library. Please try again.';
   static const String errorImageSaveFailed =
       'Could not save the scanned image to device storage.';
 }
