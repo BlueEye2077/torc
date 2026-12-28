@@ -1,11 +1,11 @@
 {
-    "name": "torc",
-    "short_name": "torc",
+    "name": "Torc",
+    "short_name": "Torc",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0E0D0C",
+    "theme_color": "#0E0D0C",
+    "description": "Offline automotive part scanner powered by on-device TensorFlow Lite (LiteRT.js WebAssembly) inference.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
