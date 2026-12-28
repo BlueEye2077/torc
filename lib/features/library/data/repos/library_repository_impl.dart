@@ -72,10 +72,7 @@ class LibraryRepositoryImpl implements LibraryRepository {
       );
       final int newId = await _localDataSource.insertScan(scanModel);
       return Success(
-        scanModel.toEntity(
-          assignedId: newId,
-          resolvedImagePath: resolvedPath,
-        ),
+        scanModel.toEntity(assignedId: newId, resolvedImagePath: resolvedPath),
       );
     } catch (e, st) {
       if (savedImagePath != null) {
@@ -97,14 +94,15 @@ class LibraryRepositoryImpl implements LibraryRepository {
   Future<Result<void>> deleteScan(ScanHistoryEntity scan) =>
       _runSerialized(() async {
         try {
-          final deletedRows = await _localDataSource.deleteScan(scan.id);
-          if (deletedRows > 0) {
+          final String? storedImageKey = await _localDataSource
+              .deleteScanReturningImageKey(scan.id);
+          if (storedImageKey != null && storedImageKey.isNotEmpty) {
             try {
-              await _scanImageStorage.deleteImage(scan.imagePath);
+              await _scanImageStorage.deleteImage(storedImageKey);
             } catch (cleanupError) {
               if (kDebugMode) {
                 debugPrint(
-                  'Torc image cleanup failed for ${scan.imagePath}: $cleanupError',
+                  'Torc image cleanup failed for $storedImageKey: $cleanupError',
                 );
               }
             }

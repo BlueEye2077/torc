@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 import '../../../../core/database/torc_database.dart';
 import '../models/scan_history_model.dart';
 
@@ -8,42 +6,20 @@ class LibraryLocalDataSource {
 
   const LibraryLocalDataSource(this._torcDatabase);
 
-  Future<int> insertScan(ScanHistoryModel scan) async {
-    final db = await _torcDatabase.database;
-    return db.insert(ScanHistoryTable.tableName, scan.toInsertMap());
+  Future<int> insertScan(ScanHistoryModel scan) {
+    return _torcDatabase.insertScan(scan.toInsertMap());
   }
 
   Future<List<ScanHistoryModel>> getAllScans() async {
-    final db = await _torcDatabase.database;
-    final result = await db.query(
-      ScanHistoryTable.tableName,
-      orderBy:
-          '${ScanHistoryTable.colScannedAt} DESC, ${ScanHistoryTable.colId} DESC',
-    );
+    final List<Map<String, Object?>> result = await _torcDatabase.getAllScans();
     return result.map((e) => ScanHistoryModel.fromMap(e)).toList();
   }
 
-  Future<int> deleteScan(int id) async {
-    final db = await _torcDatabase.database;
-    return db.delete(
-      ScanHistoryTable.tableName,
-      where: '${ScanHistoryTable.colId} = ?',
-      whereArgs: [id],
-    );
+  Future<String?> deleteScanReturningImageKey(int id) {
+    return _torcDatabase.deleteScanReturningImageKey(id);
   }
 
-  Future<int> deleteAllScans() async {
-    final db = await _torcDatabase.database;
-    final int deletedCount = await db.delete(ScanHistoryTable.tableName);
-    if (deletedCount > 0) {
-      try {
-        await db.execute('VACUUM');
-      } catch (e) {
-        if (kDebugMode) {
-          debugPrint('Torc database VACUUM failed: $e');
-        }
-      }
-    }
-    return deletedCount;
+  Future<int> deleteAllScans() {
+    return _torcDatabase.deleteAllScans();
   }
 }

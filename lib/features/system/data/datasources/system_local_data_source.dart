@@ -1,5 +1,3 @@
-import 'package:sqflite/sqflite.dart';
-
 import '../../../../core/data/parts_metadata_data_source.dart';
 import '../../../../core/database/torc_database.dart';
 import '../../../../core/helpers/shared_preference_helper.dart';
@@ -18,16 +16,10 @@ class SystemLocalDataSource {
     this._partsMetadataDataSource,
   );
 
-  /// Gets the count of logged scans from the database.
-  Future<int> getLoggedScansCount() async {
-    final Database db = await _torcDatabase.database;
-    final List<Map<String, Object?>> rows = await db.rawQuery(
-      'SELECT COUNT(*) FROM ${ScanHistoryTable.tableName}',
-    );
-    return Sqflite.firstIntValue(rows) ?? 0;
+  Future<int> getLoggedScansCount() {
+    return _torcDatabase.getLoggedScansCount();
   }
 
-  /// Gets the total storage used by the application, including database and image storage.
   Future<int> getTotalStorageBytes() async {
     final List<int> sizes = await Future.wait([
       _torcDatabase.getDatabaseSizeBytes(),

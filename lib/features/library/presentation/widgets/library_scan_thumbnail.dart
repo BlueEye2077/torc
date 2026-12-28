@@ -1,9 +1,8 @@
-import 'dart:io';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theming/colors_manager.dart';
+import '../../../../core/widgets/torc_scan_image.dart';
 import '../constants/library_table_metrics.dart';
 
 class LibraryScanThumbnail extends StatelessWidget {
@@ -32,8 +31,8 @@ class LibraryScanThumbnail extends StatelessWidget {
           ),
         ),
         clipBehavior: Clip.hardEdge,
-        child: Image.file(
-          File(imagePath),
+        child: TorcScanImage(
+          imagePath: imagePath,
           fit: BoxFit.cover,
           cacheWidth: 192,
           gaplessPlayback: true,
