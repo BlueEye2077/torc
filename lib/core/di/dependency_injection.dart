@@ -8,6 +8,7 @@ import '../../features/home/data/datasources/tflite_data_source.dart';
 import '../../features/home/data/repos/scan_repository_impl.dart';
 import '../../features/home/domain/repos/scan_repository.dart';
 import '../../features/home/domain/usecases/classify_part_usecase.dart';
+import '../../features/home/domain/usecases/crop_sample_image_usecase.dart';
 import '../../features/home/domain/usecases/pick_part_image_usecase.dart';
 import '../../features/home/presentation/cubit/scan_cubit.dart';
 import '../../features/library/data/datasources/library_local_data_source.dart';
@@ -65,12 +66,18 @@ void setupGetIt() {
   getIt.registerLazySingleton<PickPartImageUseCase>(
     () => PickPartImageUseCase(getIt<ScanRepository>()),
   );
+  getIt.registerLazySingleton<CropSampleImageUseCase>(
+    () => CropSampleImageUseCase(getIt<ScanRepository>()),
+  );
   getIt.registerLazySingleton<ClassifyPartUseCase>(
     () => ClassifyPartUseCase(getIt<ScanRepository>()),
   );
   getIt.registerFactory<ScanCubit>(
-    () =>
-        ScanCubit(getIt<PickPartImageUseCase>(), getIt<ClassifyPartUseCase>()),
+    () => ScanCubit(
+      getIt<PickPartImageUseCase>(),
+      getIt<CropSampleImageUseCase>(),
+      getIt<ClassifyPartUseCase>(),
+    ),
   );
 
   // Library
