@@ -40,6 +40,7 @@ class _CameraScanTabState extends State<CameraScanTab> {
       key: const ValueKey('scan_tab'),
       onCapturePressed: _onCapturePressed,
       onChooseFromLibraryPressed: _onChooseFromLibraryPressed,
+      onSampleSelected: _onSampleSelected,
     );
   }
 
@@ -49,6 +50,10 @@ class _CameraScanTabState extends State<CameraScanTab> {
 
   void _onChooseFromLibraryPressed() {
     context.read<ScanCubit>().pickPartImage(ImageSource.gallery);
+  }
+
+  void _onSampleSelected(String assetPath) {
+    context.read<ScanCubit>().pickSampleImage(assetPath);
   }
 
   void _onResetScanPressed() {

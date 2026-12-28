@@ -6,6 +6,7 @@ import '../../../../core/entities/analysis_result_entity.dart';
 import '../../../../core/helpers/nullable_extensions.dart';
 import '../../../../core/models/result.dart';
 import '../../domain/usecases/classify_part_usecase.dart';
+import '../../domain/usecases/crop_sample_image_usecase.dart';
 import '../../domain/usecases/pick_part_image_usecase.dart';
 import 'scan_state.dart';
 
@@ -14,12 +15,14 @@ class ScanCubit extends Cubit<ScanState> {
 
   ScanCubit(
     this._pickPartImageUseCase,
+    this._cropSampleImageUseCase,
     this._classifyPartUseCase, {
     this._minAnalyzeDuration = const Duration(milliseconds: 700),
     this._minConfidence = defaultMinConfidence,
   }) : super(const ScanIdle());
 
   final PickPartImageUseCase _pickPartImageUseCase;
+  final CropSampleImageUseCase _cropSampleImageUseCase;
   final ClassifyPartUseCase _classifyPartUseCase;
   final Duration _minAnalyzeDuration;
   final double _minConfidence;
@@ -31,14 +34,24 @@ class ScanCubit extends Cubit<ScanState> {
   // To store the part names that have been saved to the library so we can mark them as saved when returning to the candidates
   final Set<String> _savedCandidatePartNames = <String>{};
 
-  Future<void> pickPartImage(ImageSource source) async {
+  Future<void> pickPartImage(ImageSource source) {
+    return _runPickFlow(() => _pickPartImageUseCase(source));
+  }
+
+  Future<void> pickSampleImage(String assetPath) {
+    return _runPickFlow(() => _cropSampleImageUseCase(assetPath));
+  }
+
+  Future<void> _runPickFlow(
+    Future<Result<String?>> Function() pickAction,
+  ) async {
     if (state is ScanPicking || state is ScanAnalyzing) return;
 
     final int opId = ++_operationId;
     _lastLowConfidenceState = null;
     _savedCandidatePartNames.clear();
     emit(const ScanPicking());
-    final Result<String?> pickResult = await _pickPartImageUseCase(source);
+    final Result<String?> pickResult = await pickAction();
 
     if (isClosed || opId != _operationId) return;
 

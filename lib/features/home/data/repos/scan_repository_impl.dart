@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/data/parts_metadata_data_source.dart';
@@ -8,6 +9,7 @@ import '../../../../core/models/errors/app_error_handler.dart';
 import '../../../../core/models/errors/app_exception.dart';
 import '../../../../core/models/part_metadata_model.dart';
 import '../../../../core/models/result.dart';
+import '../../../../core/web/torc_web_bridge.dart';
 import '../../domain/repos/scan_repository.dart';
 import '../datasources/image_cropper_data_source.dart';
 import '../datasources/image_picker_data_source.dart';
@@ -37,6 +39,32 @@ class ScanRepositoryImpl implements ScanRepository {
       return Success(croppedImagePath);
     } catch (e, st) {
       return Failure(AppErrorHandler.handle(e, st));
+    }
+  }
+
+  @override
+  Future<Result<String?>> cropAssetImage(String assetPath) async {
+    String? tempBlobUrl;
+    try {
+      final ByteData assetData = await rootBundle.load(assetPath);
+      final Uint8List bytes = assetData.buffer.asUint8List(
+        assetData.offsetInBytes,
+        assetData.lengthInBytes,
+      );
+      tempBlobUrl = await TorcWebBridge.createBlobUrl(
+        bytes,
+        mimeType: 'image/jpeg',
+      );
+      final String? croppedImagePath = await _imageCropperDataSource.cropImage(
+        tempBlobUrl,
+      );
+      return Success(croppedImagePath);
+    } catch (e, st) {
+      return Failure(AppErrorHandler.handle(e, st));
+    } finally {
+      if (tempBlobUrl != null) {
+        TorcWebBridge.revokeBlobUrl(tempBlobUrl);
+      }
     }
   }
 

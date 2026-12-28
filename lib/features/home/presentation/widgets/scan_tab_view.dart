@@ -7,17 +7,20 @@ import '../../../../core/theming/text_styles.dart';
 import '../../../../core/widgets/ready_status_badge.dart';
 import 'capture_shutter_button.dart';
 import 'choose_from_library_button.dart';
+import 'sample_parts_strip.dart';
 import 'subtle_grid_background.dart';
 import 'torc_brand_wordmark.dart';
 
 class ScanTabView extends StatelessWidget {
   final VoidCallback onCapturePressed;
   final VoidCallback onChooseFromLibraryPressed;
+  final ValueChanged<String> onSampleSelected;
 
   const ScanTabView({
     super.key,
     required this.onCapturePressed,
     required this.onChooseFromLibraryPressed,
+    required this.onSampleSelected,
   });
 
   @override
@@ -59,6 +62,10 @@ class ScanTabView extends StatelessWidget {
                               verticalSpace(12),
                               ChooseFromLibraryButton(
                                 onPressed: onChooseFromLibraryPressed,
+                              ),
+                              verticalSpace(28),
+                              SamplePartsStrip(
+                                onSampleSelected: onSampleSelected,
                               ),
                             ],
                           ),

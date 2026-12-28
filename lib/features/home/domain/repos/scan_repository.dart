@@ -5,5 +5,6 @@ import '../../../../core/models/result.dart';
 
 abstract class ScanRepository {
   Future<Result<String?>> pickImage(ImageSource source);
+  Future<Result<String?>> cropAssetImage(String assetPath);
   Future<Result<List<AnalysisResultEntity>>> analyzeImage(String imagePath);
 }

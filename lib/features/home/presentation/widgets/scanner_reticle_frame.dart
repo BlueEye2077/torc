@@ -1,9 +1,8 @@
-import 'dart:io';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theming/colors_manager.dart';
+import '../../../../core/widgets/torc_scan_image.dart';
 
 class ScannerReticleFrame extends StatefulWidget {
   final String imagePath;
@@ -56,10 +55,9 @@ class _ScannerReticleFrameState extends State<ScannerReticleFrame>
             ),
             child: Padding(
               padding: const EdgeInsets.all(1),
-              child: Image.file(
-                File(widget.imagePath),
+              child: TorcScanImage(
+                imagePath: widget.imagePath,
                 fit: BoxFit.cover,
-                // Prevents the image from flickring if the image changed for any reson
                 gaplessPlayback: true,
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
